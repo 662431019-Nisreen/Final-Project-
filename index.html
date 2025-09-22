@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="My Favorite Recipes - Share and discover amazing recipes with step-by-step instructions">
+    <meta name="keywords" content="recipes, cooking, food, Thai cuisine, desserts, snacks">
+    <meta name="author" content="Nisreen Seeba">
+    <title>My Favorite Recipes - Share & Discover</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #e74c3c;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .add-recipe-btn {
+            background: #e74c3c !important;
+            color: white !important;
+            padding: 0.7rem 1.5rem !important;
+            border-radius: 25px !important;
+            font-weight: bold;
+        }
+
+        .add-recipe-btn:hover {
+            background: #c0392b !important;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Categories Menu */
+        .categories-nav {
+            background: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .categories-menu {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .categories-menu a {
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .categories-menu a:hover,
+        .categories-menu a.active {
+            color: #e74c3c;
+            background: rgba(231, 76, 60, 0.1);
+        }
+
+        /* Recipe Grid */
+        .recipes-section {
+            padding: 3rem 0;
+        }
+
+        .recipes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .recipe-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .recipe-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .recipe-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .recipe-content {
+            padding: 1.5rem;
+        }
+
+        .recipe-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .recipe-description {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .recipe-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .recipe-time, .recipe-difficulty {
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .view-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .view-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        /* See More Button */
+        .see-more {
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .see-more-btn {
+            background: transparent;
+            border: 2px solid #e74c3c;
+            color: #e74c3c;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .see-more-btn:hover {
+            background: #e74c3c;
+            color: white;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 2rem;
+            width: 90%;
+            max-width: 600px;
+            border-radius: 15px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        .recipe-details h2 {
+            color: #e74c3c;
+            margin-bottom: 1rem;
+        }
+
+        .ingredients, .instructions {
+            margin: 1.5rem 0;
+        }
+
+        .ingredients h3, .instructions h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .ingredients ul, .instructions ol {
+            margin-left: 1.5rem;
+        }
+
+        .ingredients li, .instructions li {
+            margin: 0.5rem 0;
+        }
+
+        /* Add Recipe Form */
+        .add-recipe-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin: 2rem 0;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #e74c3c;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: #333;
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            margin-bottom: 1rem;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .contact-item {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .categories-menu {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .recipes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">MyFavorite Recipes</a>
+            <ul class="nav-menu">
+                <li><a href="#home" onclick="showSection('home')">Home</a></li>
+                <li><a href="#categories" onclick="showSection('categories')">Categories</a></li>
+                <li><a href="#add-recipe" onclick="showSection('add-recipe')" class="add-recipe-btn">Add Recipe</a></li>
+                <li><a href="#contact" onclick="showSection('contact')">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="section">
+        <div class="hero">
+            <div class="container">
+                <h1>My Favorite Recipes</h1>
+                <p>Discover and share amazing recipes from around the world</p>
+            </div>
+        </div>
+
+        <div class="categories-nav">
+            <div class="container">
+                <ul class="categories-menu">
+                    <li><a href="#" onclick="filterRecipes('all')" class="active">All Recipes</a></li>
+                    <li><a href="#" onclick="filterRecipes('main')">Main Dishes</a></li>
+                    <li><a href="#" onclick="filterRecipes('desserts')">Desserts</a></li>
+                    <li><a href="#" onclick="filterRecipes('snacks')">Snacks</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="recipes-section">
+            <div class="container">
+                <div class="recipes-grid" id="recipes-grid">
+                    <div class="recipe-card" data-category="main">
+                        <div class="recipe-image">
+                            <div style="font-size: 4rem;">🍜</div>
+                        </div>
+                        <div class="recipe-content">
+                            <h3 class="recipe-title">Pad Thai</h3>
+                            <p class="recipe-description">Authentic Thai stir-fried noodles with shrimp, tofu, and peanuts in a sweet and tangy sauce.</p>
+                            <div class="recipe-meta">
+                                <span class="recipe-time">⏱️ 30 mins</span>
+                                <span class="recipe-difficulty">👨‍🍳 Medium</span>
+                            </div>
+                            <button class="view-btn" onclick="showRecipe('padthai')">VIEW</button>
+                        </div>
+                    </div>
+
+                    <div class="recipe-card" data-category="main">
+                        <div class="recipe-image">
+                            <div style="font-size: 4rem;">🍝</div>
+                        </div>
+                        <div class="recipe-content">
+                            <h3 class="recipe-title">Carbonara</h3>
+                            <p class="recipe-description">Classic Italian pasta with eggs, cheese, pancetta, and black pepper. Creamy and delicious.</p>
+                            <div class="recipe-meta">
+                                <span class="recipe-time">⏱️ 20 mins</span>
+                                <span class="recipe-difficulty">👨‍🍳 Easy</span>
+                            </div>
+                            <button class="view-btn" onclick="showRecipe('carbonara')">VIEW</button>
+                        </div>
+                    </div>
+
+                    <div class="recipe-card" data-category="desserts">
+                        <div class="recipe-image">
+                            <div style="font-size: 4rem;">🍫</div>
+                        </div>
+                        <div class="recipe-content">
+                            <h3 class="recipe-title">Iced Chocolate</h3>
+                            <p class="recipe-description">Rich and creamy chocolate drink perfect for hot days. Topped with whipped cream.</p>
+                            <div class="recipe-meta">
+                                <span class="recipe-time">⏱️ 10 mins</span>
+                                <span class="recipe-difficulty">👨‍🍳 Easy</span>
+                            </div>
+                            <button class="view-btn" onclick="showRecipe('icedchocolate')">VIEW</button>
+                        </div>
+                    </div>
+
+                    <div class="recipe-card" data-category="snacks">
+                        <div class="recipe-image">
+                            <div style="font-size: 4rem;">🥖</div>
+                        </div>
+                        <div class="recipe-content">
+                            <h3 class="recipe-title">Garlic Bread</h3>
+                            <p class="recipe-description">Crispy bread with garlic butter and herbs. Perfect as a side dish or snack.</p>
+                            <div class="recipe-meta">
+                                <span class="recipe-time">⏱️ 15 mins</span>
+                                <span class="recipe-difficulty">👨‍🍳 Easy</span>
+                            </div>
+                            <button class="view-btn" onclick="showRecipe('garlicbread')">VIEW</button>
+                        </div>
+                    </div>
+
+                    <div class="recipe-card" data-category="desserts">
+                        <div class="recipe-image">
+                            <div style="font-size: 4rem;">🧁</div>
+                        </div>
+                        <div class="recipe-content">
+                            <h3 class="recipe-title">Chocolate Cupcakes</h3>
+                            <p class="recipe-description">Moist chocolate cupcakes with rich buttercream frosting. Perfect for celebrations.</p>
+                            <div class="recipe-meta">
+                                <span class="recipe-time">⏱️ 45 mins</span>
+                                <span class="recipe-difficulty">👨‍🍳 Medium</span>
+                            </div>
+                            <button class="view-btn" onclick="showRecipe('cupcakes')">VIEW</button>
+                        </div>
+                    </div>
+
+                    <div class="recipe-card" data-category="main">
+                        <div class="recipe-image">
+                            <div style="font-size: 4rem;">🍛</div>
+                        </div>
+                        <div class="recipe-content">
+                            <h3 class="recipe-title">Thai Green Curry</h3>
+                            <p class="recipe-description">Spicy and aromatic Thai curry with coconut milk and fresh vegetables.</p>
+                            <div class="recipe-meta">
+                                <span class="recipe-time">⏱️ 40 mins</span>
+                                <span class="recipe-difficulty">👨‍🍳 Hard</span>
+                            </div>
+                            <button class="view-btn" onclick="showRecipe('greencurry')">VIEW</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="see-more">
+                    <button class="see-more-btn" onclick="loadMoreRecipes()">SEE MORE</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Recipe Section -->
+    <section id="add-recipe" class="section hidden">
+        <div class="hero">
+            <div class="container">
+                <h1>Add Your Recipe</h1>
+                <p>Share your favorite recipes with the community</p>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="add-recipe-form">
+                <h2>Recipe Details</h2>
+                <form onsubmit="addRecipe(event)">
+                    <div class="form-group">
+                        <label for="recipe-name">Recipe Name *</label>
+                        <input type="text" id="recipe-name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="recipe-category">Category *</label>
+                        <select id="recipe-category" required>
+                            <option value="">Select Category</option>
+                            <option value="main">Main Dishes</option>
+                            <option value="desserts">Desserts</option>
+                            <option value="snacks">Snacks</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="recipe-time">Cooking Time (minutes)</label>
+                        <input type="number" id="recipe-time" min="1">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="recipe-difficulty">Difficulty Level</label>
+                        <select id="recipe-difficulty">
+                            <option value="Easy">Easy</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="recipe-description">Description *</label>
+                        <textarea id="recipe-description" placeholder="Brief description of your recipe" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="recipe-ingredients">Ingredients *</label>
+                        <textarea id="recipe-ingredients" placeholder="List ingredients (one per line)" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="recipe-instructions">Instructions *</label>
+                        <textarea id="recipe-instructions" placeholder="Step-by-step instructions (one step per line)" required style="height: 200px;"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="recipe-image">Recipe Image URL (optional)</label>
+                        <input type="url" id="recipe-image" placeholder="https://example.com/image.jpg">
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Add Recipe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section hidden">
+        <div class="contact-section">
+            <div class="container">
+                <h2>Contact Us</h2>
+                <p>Have questions or suggestions? We'd love to hear from you!</p>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <h3>📧 Email</h3>
+                        <p>recipes@myfavorite.com</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>📱 Phone</h3>
+                        <p>+66 123 456 789</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>📍 Address</h3>
+                        <p>Fatoni University<br>Pattani, Thailand</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>🕒 Hours</h3>
+                        <p>Mon-Fri: 9AM-6PM<br>Sat-Sun: 10AM-4PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 My Favorite Recipes. Created by Nisreen Seeba</p>
+            <p>IT2301-219 Web Technology | Fatoni University</p>
+        </div>
+    </footer>
+
+    <!-- Recipe Modal -->
+    <div id="recipe-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="recipe-details" class="recipe-details">
+                <!-- Recipe details will be inserted here -->
+            </div>
+        </div>
+    </div>
