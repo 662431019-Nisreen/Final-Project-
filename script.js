@@ -706,3 +706,48 @@ function showSuccessMessage(message) {
     successDiv.remove();
   }, 3000);
 }
+
+// ===== Visitor Counter =====
+window.addEventListener("DOMContentLoaded", function() {
+  let count = localStorage.getItem("visitorCount") || 0;
+  count++;
+  localStorage.setItem("visitorCount", count);
+  document.getElementById("visitor-count").textContent = count;
+});
+// ===== Contact Form Sanitization & Send =====
+document.getElementById("contactForm")?.addEventListener("submit", function(e) {
+  e.preventDefault();
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const message = document.getElementById("message").value.trim();
+
+  const sanitize = (str) => str.replace(/[<>]/g, "");
+
+  const cleanName = sanitize(name);
+  const cleanEmail = sanitize(email);
+  const cleanMessage = sanitize(message);
+
+  if (!cleanName || !cleanEmail || !cleanMessage) {
+    alert("Please fill in all fields!");
+    return;
+  }
+
+  window.location.href = `mailto:${cleanEmail}?subject=Message from ${encodeURIComponent(cleanName)}&body=${encodeURIComponent(cleanMessage)}`;
+  this.reset();
+});
+// ===== FADE-IN / OUT IMAGE CAROUSEL =====
+document.addEventListener("DOMContentLoaded", function () {
+  const slides = document.querySelectorAll(".carousel img");
+  let index = 0;
+
+  function showSlide() {
+    slides.forEach((img, i) => {
+      img.classList.remove("active");
+      if (i === index) img.classList.add("active");
+    });
+    index = (index + 1) % slides.length;
+  }
+
+  showSlide(); // show first image immediately
+  setInterval(showSlide, 4000); // every 4 seconds
+});

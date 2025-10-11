@@ -23,14 +23,34 @@
 
   <!-- HOME PAGE -->
   <div id="home" class="page-content active">
-    <section class="hero">
+<!-- HERO SECTION with IMAGE CAROUSEL -->
+<section class="hero">
+  <div class="carousel">
+    <div class="slides">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836" alt="Food 1">
+      <img src="https://images.unsplash.com/photo-1529042410759-befb1204b468" alt="Food 2">
+      <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2" alt="Food 3">
+      <img src="https://media.istockphoto.com/id/1312283557/th/%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%96%E0%B9%88%E0%B8%B2%E0%B8%A2/%E0%B8%AD%E0%B8%B2%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B9%84%E0%B8%97%E0%B8%A2%E0%B8%84%E0%B8%A5%E0%B8%B2%E0%B8%AA%E0%B8%AA%E0%B8%B4%E0%B8%81.jpg?s=612x612&w=0&k=20&c=QNGNu2l7RHO7deaR3ZPOn2TuHYtnkbskR-V0lsxmPxQ=" alt="Food 4">
+      <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c" alt="Food 5">
+      <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe" alt="Food 6">
+    </div>
+
+    <div class="hero-content">
       <h1>🍳 Welcome to My Favorite Recipes</h1>
       <p>Discover a variety of delicious recipes with detailed step-by-step instructions.</p>
       <div class="hero-buttons">
-        <button class="btn btn-primary" onclick="navigateTo('recipes')">Explore Recipes</button>
-        <button class="btn btn-secondary" onclick="navigateTo('add')">Share Your Recipe</button>
-      </div>
-    </section>
+  <button class="btn btn-primary" onclick="navigateTo('recipes')">Explore Recipes</button>
+  <button class="btn btn-secondary" onclick="navigateTo('add')">Share Your Recipe</button>
+</div>
+    </div>
+  </div>
+</section>
+
+<!-- VISITOR COUNTER -->
+<div class="visitor-counter">
+  <p>👥 Total Visitors: <span id="visitor-count">0</span></p>
+</div>
+
 
     <div class="container">
       <div class="featured-section">
@@ -190,6 +210,30 @@
          <p>Instagram: <a href="https://www.instagram.com/itsn1sriin_?igsh=bmdiYWNlaW5qaWo4" target="_blank">@itsn1sriin_</a></p>
          <p>Facebook: <a href="https://m.facebook.com/nasmee.karee/" target="_blank">Nasmee Karee</a></p>
      </div>
+
+     <!-- CONTACT FORM -->
+<section class="contact-section">
+  <h2>Contact Me</h2>
+  <form id="contactForm">
+    <div class="form-group">
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" class="form-control" required>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Gmail:</label>
+      <input type="email" id="email" name="email" class="form-control" required>
+    </div>
+
+    <div class="form-group">
+      <label for="message">Message:</label>
+      <textarea id="message" name="message" class="form-control" required></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-accent">Send Message</button>
+  </form>
+</section>
+
     </div>
   </div>
 </div>
