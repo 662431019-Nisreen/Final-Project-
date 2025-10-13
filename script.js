@@ -1,30 +1,30 @@
 /* ===================== Data: 20 recipes ===================== */
 const RECIPES = [
   {
-    id: 1,
-    name_en: "Shrimp Fried Rice",
-    name_th: "ข้าวผัดกุ้ง",
-    category: "Savory",
-    image: "https://fit-d.com/image_webp/f?src=./uploads/food/596bdcf545fee3c44bfdc393b9b01fc6.jpg",
-    description: "Classic stir-fried rice with juicy shrimp and scallions.",
-    ingredients: [
-      "ข้าวสวย (หอมมะลิ) 400 กรัม",
-      "กุ้ง 300 กรัม",
-      "ไข่ 3 ฟอง",
-      "กระเทียม 15 กรัม",
-      "ต้นหอม 20 กรัม",
-      "ซอสปรุงรสฝาเขียว 1 2/3 ช้อนโต๊ะ",
-      "พริกไทย 1/2 ช้อนชา"
+    id: 1, // รหัสสูตร (ใช้สำหรับค้นหา)
+    name_en: "Shrimp Fried Rice", // ชื่อภาษาอังกฤษ
+    name_th: "ข้าวผัดกุ้ง", // ชื่อภาษาไทย
+    category: "Savory", // หมวดหมู่ (Savory/Dessert/Beverage)
+    image: "https://fit-d.com/image_webp/f?src=./uploads/food/596bdcf545fee3c44bfdc393b9b01fc6.jpg", // URL รูปภาพ
+    description: "Classic stir-fried rice with juicy shrimp and scallions.", // คำอธิบายสั้น
+    ingredients: [ // รายการส่วนผสม (Array)
+      "Jasmine rice 400 g",
+      "Shrimp 300 g",
+      "Eggs 3 pieces",
+      "Garlic 15 g",
+      "Scallions 20 g",
+      "Green cap seasoning sauce 1 2/3 tbsp",
+      "White pepper 1/2 tsp"
     ],
-    steps: [
-      "นำกุ้งมาล้างทำความสะอาด และผ่าเส้นหลังให้เรียบร้อย พักไว้",
-      "ตั้งกระทะ เทน้ำมันลงไป พอกระทะเริ่มร้อน ใส่กระเทียมสับลงไป ผัดจนกระเทียมออกกลิ่นหอม",
-      "จากนั้นใช้ไฟแรง ใส่กุ้งลงไป ผัดให้พอออกสีส้ม แต่ยังไม่ต้องสุกมาก ตามด้วยไข่ไก่ รอให้ไข่เซตตัว คนให้เข้ากัน",
-      "ตามด้วยข้าวหอมมะลิ เปิดไฟแรง พอผัดจนเข้ากันดี ปรุงรสด้วย ซอสปรุงรสฝาเขียว พริกไทย",
-      "ผัดจนเข้ากันดี ตามด้วยต้นหอมซอย ผัดต่ออีกเล็กน้อย ปิดเตาพร้อมเสิร์ฟ"
+    steps: [ // ขั้นตอนการทำ (Array)
+      "Wash and clean the shrimp, devein them properly, and set aside",
+      "Heat a pan, add oil, when the pan starts to heat up, add minced garlic and stir-fry until fragrant",
+      "Then use high heat, add the shrimp and stir-fry until they turn orange but not fully cooked yet, followed by the eggs, wait for the eggs to set and mix together",
+      "Add jasmine rice, use high heat, stir-fry until well mixed, season with green cap seasoning sauce and white pepper",
+      "Stir-fry until well combined, add sliced scallions, stir-fry a little more, turn off the heat and serve"
     ],
-    time: 25,
-    difficulty: "Easy"
+    time: 25, // เวลาในการทำ (นาที)
+    difficulty: "Easy" // ระดับความยาก (Easy/Medium/Hard)
   },
   {
     id: 2,
@@ -34,27 +34,27 @@ const RECIPES = [
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToy0qTTchQ8eOKSSYHkgAcRSYnhU69i_MIIA&s",
     description: "Spicy Thai green curry with tender chicken and basil.",
     ingredients: [
-      "เนื้อไก่ (หั่นชิ้นพอดีคำ) 400 กรัม",
-      "หัวกะทิ 200 มิลลิลิตร",
-      "หางกะทิ 400 มิลลิลิตร",
-      "พริกแกงเขียวหวาน 3 ช้อนโต๊ะ",
-      "มะเขือเปราะ (ผ่าสี่) 5 ลูก",
-      "มะเขือพวง 2 ช้อนโต๊ะ",
-      "ใบโหระพา 1 กำมือ",
-      "พริกชี้ฟ้าแดง (หั่นเฉียง) 2 เม็ด",
-      "น้ำปลา 2 ช้อนโต๊ะ",
-      "น้ำตาลปี๊บ 1 ช้อนโต๊ะ",
-      "น้ำมันพืช 1 ช้อนโต๊ะ"
+      "Chicken meat (cut into bite-sized pieces) 400 g",
+      "Coconut cream 200 ml",
+      "Coconut milk 400 ml",
+      "Green curry paste 3 tbsp",
+      "Thai eggplant (quartered) 5 pieces",
+      "Pea eggplant 2 tbsp",
+      "Holy basil leaves 1 handful",
+      "Red chili (sliced diagonally) 2 pieces",
+      "Fish sauce 2 tbsp",
+      "Palm sugar 1 tbsp",
+      "Vegetable oil 1 tbsp"
     ],
     steps: [
-      "ตั้งหม้อ ใช้ไฟกลาง ใส่น้ำมันพืชลงไปเล็กน้อย แล้วใส่พริกแกงเขียวหวานลงไปผัดจนหอม",
-      "เติมหัวกะทิครึ่งหนึ่งลงไป ผัดให้แตกมันและหอมมากขึ้น",
-      "ใส่เนื้อไก่ลงไป ผัดให้เข้ากับพริกแกงจนเนื้อไก่เริ่มสุก",
-      "เติมหางกะทิที่เหลือลงไป เคี่ยวจนเดือด",
-      "ใส่มะเขือเปราะและมะเขือพวง เคี่ยวต่อจนผักเริ่มนิ่ม",
-      "ปรุงรสด้วยน้ำปลาและน้ำตาลปี๊บ คนให้เข้ากัน",
-      "เมื่อไก่และมะเขือสุกดี ใส่ใบโหระพาและพริกชี้ฟ้าแดงลงไป ปิดไฟทันที",
-      "ตักใส่ชาม พร้อมเสิร์ฟคู่ข้าวสวยร้อน ๆ"
+      "Set up a pot, use medium heat, add a little vegetable oil, then add green curry paste and stir-fry until fragrant",
+      "Add half of the coconut cream, stir-fry until oil separates and becomes more aromatic",
+      "Add chicken meat, stir-fry with the curry paste until the chicken starts to cook",
+      "Add the remaining coconut milk and simmer until boiling",
+      "Add Thai eggplant and pea eggplant, continue simmering until vegetables start to soften",
+      "Season with fish sauce and palm sugar, stir to combine",
+      "When chicken and eggplant are fully cooked, add holy basil leaves and red chili, turn off heat immediately",
+      "Scoop into a bowl, serve with hot steamed rice"
     ],
     time: 35,
     difficulty: "Medium"
@@ -67,22 +67,22 @@ const RECIPES = [
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR36bDRBHCQBu497RrRkC1hQif6guIOmlr9HA&s",
     description: "Stir-fried rice noodles with tamarind sauce and peanuts.",
     ingredients: [
-      "เส้นจันท์ (หรือเส้นเล็กแห้ง) 200 กรัม",
-      "กุ้งสด (ปอกเปลือกผ่าหลัง) 200 กรัม",
-      "เต้าหู้เหลือง (หั่นเต๋าเล็ก) 50 กรัม",
-      "ไข่ไก่ 2 ฟอง",
-      "ถั่วงอก 100 กรัม",
-      "กุยช่าย (หั่นท่อน) 30 กรัม",
-      "หัวไชโป๊วหวาน 1 ช้อนโต๊ะ",
-      "ถั่วลิสงคั่วบด 2 ช้อนโต๊ะ"
+      "Rice noodles (or dried thin noodles) 200 g",
+      "Fresh shrimp (peeled and deveined) 200 g",
+      "Yellow tofu (diced small) 50 g",
+      "Chicken eggs 2 pieces",
+      "Bean sprouts 100 g",
+      "Chinese chives (cut into sections) 30 g",
+      "Sweet preserved radish 1 tbsp",
+      "Roasted ground peanuts 2 tbsp"
     ],
     steps: [
-      "แช่เส้นจันท์ในน้ำให้นิ่มประมาณ 20 นาที แล้วสะเด็ดน้ำ พักไว้",
-      "ตั้งกระทะ ใช้ไฟกลาง ใส่น้ำมันพืชลงไป ใส่เต้าหู้เหลืองและหัวไชโป๊วลงผัดจนหอม",
-      "ใส่กุ้งสดลงผัดจนเริ่มสุก จากนั้นดันวัตถุดิบไปข้างกระทะ ตอกไข่ลงไป คนให้ไข่สุก",
-      "ใส่เส้นจันท์ลงไป ผัดให้เส้นนุ่มและซึมซอส",
-      "เมื่อเส้นสุกและปรุงรสเข้ากันดี ใส่ถั่วงอกและกุยช่าย ผัดเร็ว ๆ พอเข้ากัน แล้วปิดไฟ",
-      "ตักใส่จาน โรยถั่วลิสงคั่วบด เสิร์ฟพร้อมมะนาวและเครื่องเคียงตามชอบ"
+      "Soak rice noodles in water until soft for about 20 minutes, drain and set aside",
+      "Set up a pan, use medium heat, add vegetable oil, add yellow tofu and preserved radish, stir-fry until fragrant",
+      "Add fresh shrimp and stir-fry until they start to cook, then push ingredients to the side of the pan, crack eggs in, stir until eggs are cooked",
+      "Add rice noodles, stir-fry until noodles are soft and absorb the sauce",
+      "When noodles are cooked and well seasoned, add bean sprouts and Chinese chives, stir-fry quickly until combined, then turn off heat",
+      "Place on a plate, sprinkle with roasted ground peanuts, serve with lime and desired condiments"
     ],
     time: 30,
     difficulty: "Medium"
@@ -95,20 +95,20 @@ const RECIPES = [
     image: "https://assets.unileversolutions.com/recipes-v2/242154.png",
     description: "Hot and sour soup with shrimp, lemongrass and mushrooms.",
     ingredients: [
-      "กุ้งสด (ขนาดกลาง) 300 กรัม",
-      "ตะไคร้ (หั่นท่อนบุบพอแตก) 2 ต้น",
-      "ใบมะกรูด 5 ใบ",
-      "ข่า (หั่นแว่น) 5 แว่น",
-      "เห็ดฟาง (ผ่าครึ่ง) 100 กรัม",
-      "น้ำเปล่า 500 มิลลิลิตร"
+      "Fresh shrimp (medium size) 300 g",
+      "Lemongrass (cut into sections and bruised) 2 stalks",
+      "Kaffir lime leaves 5 leaves",
+      "Galangal (sliced) 5 slices",
+      "Straw mushrooms (halved) 100 g",
+      "Water 500 ml"
     ],
     steps: [
-      "ต้มน้ำให้เดือด ใส่ตะไคร้ ข่า และใบมะกรูดลงไปต้มให้มีกลิ่นหอม",
-      "ใส่เห็ดฟางลงไป ต้มจนเริ่มสุก",
-      "ตามด้วยกุ้งสด ต้มจนกุ้งเปลี่ยนเป็นสีส้ม",
-      "ปรุงรสด้วยน้ำปลา และน้ำพริกเผา คนให้เข้ากัน",
-      "ปิดไฟก่อน แล้วค่อยใส่น้ำมะนาว คนเบา ๆ",
-      "โรยผักชีฝรั่ง ตักใส่ชาม พร้อมเสิร์ฟร้อน ๆ"
+      "Boil water until boiling, add lemongrass, galangal, and kaffir lime leaves, boil until fragrant",
+      "Add straw mushrooms, boil until they start to cook",
+      "Follow with fresh shrimp, boil until shrimp turn orange",
+      "Season with fish sauce and chili paste, stir to combine",
+      "Turn off heat first, then add lime juice, stir gently",
+      "Sprinkle with cilantro, scoop into a bowl, serve hot"
     ],
     time: 35,
     difficulty: "Medium"
@@ -121,21 +121,21 @@ const RECIPES = [
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-btDToOBHJ-viYHp_XJzsMpat8fJ9UXX-qQ&s",
     description: "Spicy stir-fry with minced chicken and holy basil.",
     ingredients: [
-      "เนื้อไก่สับ 300 กรัม",
-      "กระเทียม 10 กลีบ",
-      "พริกแดงจินดา 10 เม็ด",
-      "น้ำปลา 1 ช้อนโต๊ะ",
-      "ซีอิ๊วขาว 1 ช้อนโต๊ะ",
-      "ใบกะเพรา 1 ถ้วยมือ"
+      "Minced chicken 300 g",
+      "Garlic 10 cloves",
+      "Red bird's eye chili 10 pieces",
+      "Fish sauce 1 tbsp",
+      "Light soy sauce 1 tbsp",
+      "Holy basil leaves 1 cup"
     ],
     steps: [
-      "โขลกพริกแดงและกระเทียมให้หยาบ พักไว้",
-      "ตั้งกระทะ ใช้ไฟกลาง ใส่น้ำมันพืชลงไป",
-      "ใส่พริกกระเทียมที่โขลกไว้ลงผัดจนหอม",
-      "ใส่เนื้อไก่สับลงไป ผัดให้สุกทั่ว",
-      "ปรุงรสด้วยน้ำปลา ซีอิ๊วขาว ผัดให้เข้ากัน",
-      "ใส่ใบกะเพราลงไป ผัดเร็ว ๆ จนใบกะเพราสลด",
-      "ปิดไฟ ตักใส่จาน เสิร์ฟคู่ไข่ดาวและข้าวสวยร้อน ๆ"
+      "Pound red chili and garlic coarsely, set aside",
+      "Set up a pan, use medium heat, add vegetable oil",
+      "Add pounded chili garlic and stir-fry until fragrant",
+      "Add minced chicken, stir-fry until fully cooked",
+      "Season with fish sauce and light soy sauce, stir-fry to combine",
+      "Add holy basil leaves, stir-fry quickly until basil wilts",
+      "Turn off heat, place on a plate, serve with fried egg and hot steamed rice"
     ],
     time: 15,
     difficulty: "Easy"
@@ -148,18 +148,18 @@ const RECIPES = [
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYy5qwYZiE9e5QkBcfMSBCN1Y5navS8SKlfA&s",
     description: "Sweet sticky rice served with ripe mango and coconut sauce.",
     ingredients: [
-      "ข้าวเหนียวเขี้ยวงู 300 กรัม",
-      "หัวกะทิ 250 มิลลิลิตร",
-      "เกลือ 1/2 ช้อนชา",
-      "น้ำตาลทราย 100 กรัม",
-      "มะม่วงสุก (หั่นชิ้น) 2 ลูก"
+      "Glutinous rice 300 g",
+      "Coconut cream 250 ml",
+      "Salt 1/2 tsp",
+      "Sugar 100 g",
+      "Ripe mango (sliced) 2 pieces"
     ],
     steps: [
-      "ล้างข้าวเหนียวให้สะอาด แช่น้ำอย่างน้อย 3 ชั่วโมง",
-      "นึ่งข้าวเหนียวประมาณ 25–30 นาที จนสุกดี",
-      "ตั้งหม้อ ใส่หัวกะทิ น้ำตาลทราย และเกลือ คนให้ละลายเข้ากัน",
-      "เมื่อข้าวเหนียวสุก นำมาคลุกกับน้ำกะทิที่เตรียมไว้",
-      "จัดเสิร์ฟโดยตักข้าวเหนียวใส่จาน วางมะม่วงสุกหั่นข้าง ๆ"
+      "Wash glutinous rice thoroughly, soak in water for at least 3 hours",
+      "Steam glutinous rice for about 25-30 minutes until fully cooked",
+      "Set up a pot, add coconut cream, sugar, and salt, stir until dissolved",
+      "When glutinous rice is cooked, mix with the prepared coconut mixture",
+      "Serve by scooping sticky rice onto a plate, place sliced ripe mango on the side"
     ],
     time: 40,
     difficulty: "Easy"
@@ -172,18 +172,18 @@ const RECIPES = [
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvmFkenX_ZXlOLy4EVjdRiynXcR8OScJNv9Q&s",
     description: "Fluffy pancakes with coconut flavor and syrup.",
     ingredients: [
-      "แป้งสาลีอเนกประสงค์ 200 กรัม",
-      "น้ำตาลทราย 50 กรัม",
-      "ผงฟู 2 ช้อนชา",
-      "กะทิ 200 มิลลิลิตร",
-      "ไข่ไก่ 2 ฟอง"
+      "All-purpose flour 200 g",
+      "Sugar 50 g",
+      "Baking powder 2 tsp",
+      "Coconut milk 200 ml",
+      "Chicken eggs 2 pieces"
     ],
     steps: [
-      "ร่อนแป้งสาลี ผงฟู และเกลือเข้าด้วยกัน",
-      "ผสมไข่ไก่กับกะทิเข้าด้วยกัน",
-      "เทส่วนผสมของของเหลวลงในส่วนผสมแป้ง คนจนเนียน",
-      "ตั้งกระทะ ใช้ไฟอ่อน ตักแป้งลงทอดเป็นแผ่นกลม",
-      "จัดแพนเค้กใส่จาน ราดน้ำผึ้งหรือไซรัป"
+      "Sift all-purpose flour, baking powder, and salt together",
+      "Mix chicken eggs with coconut milk together",
+      "Pour liquid mixture into flour mixture, stir until smooth",
+      "Set up a pan, use low heat, scoop batter and fry into round pancakes",
+      "Arrange pancakes on a plate, drizzle with honey or syrup"
     ],
     time: 20,
     difficulty: "Easy"
@@ -196,18 +196,18 @@ const RECIPES = [
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGH1wRmVzbhj9aJB_WZFdMlb7TPkAN6L5Q_Q&s",
     description: "Light and airy chocolate mousse for chocolate lovers.",
     ingredients: [
-      "ช็อกโกแลตดำ 150 กรัม",
-      "วิปปิ้งครีม 250 มิลลิลิตร",
-      "ไข่ไก่ 3 ฟอง",
-      "น้ำตาลทราย 50 กรัม"
+      "Dark chocolate 150 g",
+      "Whipping cream 250 ml",
+      "Chicken eggs 3 pieces",
+      "Sugar 50 g"
     ],
     steps: [
-      "ละลายช็อกโกแลตกับเนยจืด พักไว้ให้เย็น",
-      "ตีวิปปิ้งครีมจนตั้งยอดอ่อน พักไว้",
-      "ตีไข่แดงกับน้ำตาลจนขึ้นฟูและขาวครีม",
-      "นำช็อกโกแลตละลายมาผสมกับไข่แดงทีละน้อย",
-      "ค่อย ๆ ใส่วิปปิ้งครีมลงไปผสมเบา ๆ",
-      "ตักใส่ถ้วย แช่เย็นอย่างน้อย 2–3 ชั่วโมง"
+      "Melt chocolate with unsalted butter, let cool",
+      "Whip whipping cream until soft peaks form, set aside",
+      "Beat egg yolks with sugar until fluffy and creamy white",
+      "Add melted chocolate to egg yolks gradually",
+      "Gently fold in whipping cream little by little",
+      "Scoop into cups, refrigerate for at least 2-3 hours"
     ],
     time: 120,
     difficulty: "Medium"
@@ -220,18 +220,18 @@ const RECIPES = [
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTPBES35IQw8mZ05qg9x0-PY1hi8tGnEQQsQ&s",
     description: "Sweet aromatic Thai tea served over ice with condensed milk.",
     ingredients: [
-      "ใบชาไทย 2 ช้อนโต๊ะ",
-      "น้ำร้อน 200 มิลลิลิตร",
-      "น้ำตาลทราย 2–3 ช้อนโต๊ะ",
-      "นมข้นหวาน 3 ช้อนโต๊ะ",
-      "น้ำแข็ง"
+      "Thai tea leaves 2 tbsp",
+      "Hot water 200 ml",
+      "Sugar 2-3 tbsp",
+      "Sweetened condensed milk 3 tbsp",
+      "Ice"
     ],
     steps: [
-      "ชงใบชาไทยกับน้ำร้อนประมาณ 3–5 นาที",
-      "กรองเอาแต่น้ำชา ใส่น้ำตาลทราย",
-      "รอให้น้ำชาเย็น",
-      "ใส่น้ำแข็งลงในแก้ว ตามด้วยนมข้นหวาน",
-      "เทน้ำชาเย็นลงไปคนให้เข้ากัน"
+      "Brew Thai tea leaves with hot water for about 3-5 minutes",
+      "Strain to get only tea water, add sugar",
+      "Wait for tea water to cool",
+      "Put ice in a glass, followed by sweetened condensed milk",
+      "Pour cold tea water in and stir to combine"
     ],
     time: 10,
     difficulty: "Easy"
@@ -244,16 +244,16 @@ const RECIPES = [
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWKlNdCBvMqNaWvha4U-0v1QqGHxhn2H1CbA&s",
     description: "Refreshing lemongrass drink with citrus notes.",
     ingredients: [
-      "ตะไคร้สด 5 ต้น",
-      "น้ำเปล่า 1 ลิตร",
-      "น้ำตาลทราย 3–4 ช้อนโต๊ะ",
-      "น้ำแข็ง"
+      "Fresh lemongrass 5 stalks",
+      "Water 1 liter",
+      "Sugar 3-4 tbsp",
+      "Ice"
     ],
     steps: [
-      "ล้างตะไคร้ให้สะอาดแล้วหั่นท่อนบุบเล็กน้อย",
-      "ต้มน้ำเปล่าให้เดือด ใส่ตะไคร้ลงไป ต้มประมาณ 10–15 นาที",
-      "กรองเอาแต่น้ำตะไคร้ ใส่น้ำตาลทราย",
-      "รอให้เย็น ใส่น้ำแข็งก่อนเสิร์ฟ"
+      "Wash lemongrass thoroughly, cut into sections and bruise slightly",
+      "Boil water until boiling, add lemongrass, boil for about 10-15 minutes",
+      "Strain to get only lemongrass water, add sugar",
+      "Wait until cool, add ice before serving"
     ],
     time: 20,
     difficulty: "Easy"
@@ -266,18 +266,18 @@ const RECIPES = [
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqcc0Ml0B3SkDScoFCexBZOkwmvWHejLVsMw&s",
     description: "Rich and mild curry with tender beef and potatoes.",
     ingredients: [
-      "เนื้อวัวหั่นชิ้น 400 กรัม",
-      "หัวกะทิ 200 มิลลิลิตร",
-      "หางกะทิ 400 มิลลิลิตร",
-      "พริกแกงมัสมั่น 3–4 ช้อนโต๊ะ",
-      "มันฝรั่ง 2 ลูก"
+      "Sliced beef 400 g",
+      "Coconut cream 200 ml",
+      "Coconut milk 400 ml",
+      "Massaman curry paste 3-4 tbsp",
+      "Potatoes 2 pieces"
     ],
     steps: [
-      "ตั้งหม้อ ผัดพริกแกงมัสมั่นจนหอม",
-      "ใส่หัวกะทิลงไป ผัดจนแตกมัน",
-      "ใส่เนื้อวัวลงไป ผัดจนเนื้อเริ่มสุก",
-      "เติมหางกะทิ มันฝรั่ง เคี่ยวจนเนื้อนุ่ม",
-      "ปรุงรสด้วยน้ำตาลปี๊บและน้ำปลา"
+      "Set up a pot, stir-fry massaman curry paste until fragrant",
+      "Add coconut cream, stir-fry until oil separates",
+      "Add beef, stir-fry until meat starts to cook",
+      "Add coconut milk and potatoes, simmer until meat is tender",
+      "Season with palm sugar and fish sauce"
     ],
     time: 120,
     difficulty: "Medium"
@@ -290,18 +290,18 @@ const RECIPES = [
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQabiGJJOE2mF5BHjb9f-7Jv6igMrzRY1hvQg&s",
     description: "Spicy and tangy green papaya salad with peanuts.",
     ingredients: [
-      "มะละกอดิบ 1 ผล",
-      "ถั่วฝักยาว 5–6 ฝัก",
-      "มะเขือเทศ 2 ลูก",
-      "พริกขี้หนู 5–10 เม็ด",
-      "น้ำปลา น้ำมะนาว น้ำตาล"
+      "Green papaya 1 piece",
+      "Long beans 5-6 pods",
+      "Tomatoes 2 pieces",
+      "Bird's eye chili 5-10 pieces",
+      "Fish sauce, lime juice, sugar"
     ],
     steps: [
-      "โขลกพริกขี้หนูและกระเทียมให้พอหยาบ",
-      "ใส่มะเขือเทศและถั่วฝักยาว โขลกเบา ๆ",
-      "ใส่มะละกอขูดลงไป คลุกให้เข้ากัน",
-      "ปรุงรสด้วยน้ำปลา น้ำมะนาว น้ำตาล",
-      "ตักใส่จาน พร้อมเสิร์ฟ"
+      "Pound bird's eye chili and garlic coarsely",
+      "Add tomatoes and long beans, pound lightly",
+      "Add shredded papaya, mix to combine",
+      "Season with fish sauce, lime juice, sugar",
+      "Scoop onto a plate, ready to serve"
     ],
     time: 15,
     difficulty: "Easy"
@@ -314,18 +314,18 @@ const RECIPES = [
     image: "https://malibrand.com/wp-content/uploads/2021/09/recipe_0008_d1.jpeg",
     description: "Creamy coconut chicken soup with galangal and lime.",
     ingredients: [
-      "เนื้อไก่ 300 กรัม",
-      "หัวกะทิ 200 มิลลิลิตร",
-      "ข่า 5–6 แว่น",
-      "ตะไคร้ 2 ต้น",
-      "ใบมะกรูด 5 ใบ"
+      "Chicken meat 300 g",
+      "Coconut cream 200 ml",
+      "Galangal 5-6 slices",
+      "Lemongrass 2 stalks",
+      "Kaffir lime leaves 5 leaves"
     ],
     steps: [
-      "ตั้งหม้อ ใส่กะทิให้อุ่น",
-      "ใส่ข่า ตะไคร้ ใบมะกรูด ต้มให้หอม",
-      "ใส่เนื้อไก่ลงไป ต้มจนสุก",
-      "ปรุงรสด้วยน้ำปลา",
-      "ปิดไฟก่อนใส่น้ำมะนาว"
+      "Set up a pot, warm coconut cream",
+      "Add galangal, lemongrass, kaffir lime leaves, boil until fragrant",
+      "Add chicken meat, boil until cooked",
+      "Season with fish sauce",
+      "Turn off heat before adding lime juice"
     ],
     time: 30,
     difficulty: "Medium"
@@ -338,17 +338,17 @@ const RECIPES = [
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFIXcB5pYMNNMiLb0kDp0x8H0BqSHMCWJS9A&s",
     description: "Crispy fried bananas coated in sweet batter.",
     ingredients: [
-      "กล้วยน้ำว้าสุก 4–5 ผล",
-      "แป้งสาลี 100 กรัม",
-      "แป้งข้าวเจ้า 50 กรัม",
-      "น้ำตาล น้ำกะทิ"
+      "Ripe nam wa bananas 4-5 pieces",
+      "All-purpose flour 100 g",
+      "Rice flour 50 g",
+      "Sugar, coconut milk"
     ],
     steps: [
-      "ผสมแป้งสาลี แป้งข้าวเจ้า น้ำตาล และเกลือเข้าด้วยกัน",
-      "เติมน้ำกะทิลงไป คนจนแป้งเนียน",
-      "อุ่นน้ำมันในกระทะ",
-      "นำกล้วยชุบแป้งให้ทั่ว แล้วใส่ลงทอดจนสีทอง",
-      "ตักขึ้นพักให้สะเด็ดน้ำมัน พร้อมเสิร์ฟ"
+      "Mix all-purpose flour, rice flour, sugar, and salt together",
+      "Add coconut milk, stir until batter is smooth",
+      "Heat oil in a pan",
+      "Dip bananas in batter to coat thoroughly, then fry until golden",
+      "Remove and drain oil, ready to serve"
     ],
     time: 20,
     difficulty: "Easy"
@@ -361,18 +361,18 @@ const RECIPES = [
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVLgr0jTwOVJflw4skZAQaODHwjsVnc3ptew&s",
     description: "Chilled coffee with milk and ice, sweetened to taste.",
     ingredients: [
-      "กาแฟสำเร็จรูป 2 ช้อนชา",
-      "น้ำร้อน 100 มิลลิลิตร",
-      "น้ำตาลทราย 2–3 ช้อนโต๊ะ",
-      "นมสด 50–100 มิลลิลิตร",
-      "น้ำแข็ง"
+      "Instant coffee 2 tsp",
+      "Hot water 100 ml",
+      "Sugar 2-3 tbsp",
+      "Fresh milk 50-100 ml",
+      "Ice"
     ],
     steps: [
-      "ชงกาแฟกับน้ำร้อนให้เข้มข้น",
-      "เติมน้ำตาลลงไป คนให้ละลาย",
-      "เตรียมแก้วใส่น้ำแข็งบด",
-      "เทกาแฟชงลงไป ตามด้วยนมสด คนเบา ๆ",
-      "พร้อมเสิร์ฟทันที"
+      "Brew coffee with hot water to make it strong",
+      "Add sugar, stir until dissolved",
+      "Prepare a glass with crushed ice",
+      "Pour brewed coffee in, followed by fresh milk, stir gently",
+      "Ready to serve immediately"
     ],
     time: 10,
     difficulty: "Easy"
@@ -385,18 +385,18 @@ const RECIPES = [
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvUZGNqrc15-8YsFL7tKH_JMxbhRmf6w7RGg&s",
     description: "Whole fish grilled with aromatic herbs and spicy dipping.",
     ingredients: [
-      "ปลาทับทิม 1 ตัว (500 กรัม)",
-      "ตะไคร้ 2 ต้น",
-      "ใบมะกรูด 5 ใบ",
-      "ข่า 5 แว่น",
-      "กระเทียม 5 กลีบ"
+      "Red tilapia 1 piece (500 g)",
+      "Lemongrass 2 stalks",
+      "Kaffir lime leaves 5 leaves",
+      "Galangal 5 slices",
+      "Garlic 5 cloves"
     ],
     steps: [
-      "สับสมุนไพรคลุกกับเกลือและพริกไทย",
-      "ยัดสมุนไพรลงในตัวปลา",
-      "ทาน้ำมันพืชที่ตัวปลา",
-      "ย่างปลาบนเตาถ่านประมาณ 15–20 นาทีต่อด้าน",
-      "จัดปลาย่างใส่จาน ราดน้ำมะนาว"
+      "Chop herbs and mix with salt and white pepper",
+      "Stuff herbs into the fish",
+      "Brush vegetable oil on the fish",
+      "Grill fish on charcoal grill for about 15-20 minutes per side",
+      "Arrange grilled fish on a plate, drizzle with lime juice"
     ],
     time: 40,
     difficulty: "Medium"
@@ -409,18 +409,18 @@ const RECIPES = [
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwP8Z73cJzfNwN2o5uddHZhlFQYoQGzggMRw&s",
     description: "Creamy coconut ice cream, great for summer.",
     ingredients: [
-      "กะทิ 400 มิลลิลิตร",
-      "น้ำตาลทราย 100 กรัม",
-      "ไข่แดง 4 ฟอง",
-      "เนื้อมะพร้าวขูด 100 กรัม"
+      "Coconut milk 400 ml",
+      "Sugar 100 g",
+      "Egg yolks 4 pieces",
+      "Shredded coconut meat 100 g"
     ],
     steps: [
-      "อุ่นกะทิในหม้อจนร้อนเล็กน้อย",
-      "ตีไข่แดงกับน้ำตาลจนเนียน",
-      "ค่อย ๆ เทกะทิร้อนลงในไข่แดง",
-      "เทกลับลงหม้อ คนจนข้นเป็นคัสตาร์ด",
-      "ใส่เนื้อมะพร้าวขูด คนให้เข้ากัน",
-      "แช่ช่องฟรีซ 4–6 ชั่วโมงจนแข็ง"
+      "Warm coconut milk in a pot until slightly hot",
+      "Beat egg yolks with sugar until smooth",
+      "Gradually pour hot coconut milk into egg yolks",
+      "Pour back into pot, stir until thick like custard",
+      "Add shredded coconut meat, stir to combine",
+      "Freeze for 4-6 hours until solid"
     ],
     time: 240,
     difficulty: "Medium"
@@ -433,17 +433,17 @@ const RECIPES = [
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqo7syir14UIjghwINvVCQj5VuKcMZ2MWJvw&s",
     description: "Icy chocolate malt drink topped with extra Milo powder.",
     ingredients: [
-      "ผงไมโล 4 ช้อนโต๊ะ",
-      "น้ำร้อน 50 มิลลิลิตร",
-      "นมสด 200 มิลลิลิตร",
-      "น้ำแข็งบด"
+      "Milo powder 4 tbsp",
+      "Hot water 50 ml",
+      "Fresh milk 200 ml",
+      "Crushed ice"
     ],
     steps: [
-      "ชงผงไมโล 2 ช้อนโต๊ะกับน้ำร้อน",
-      "เตรียมแก้วใส่น้ำแข็งบด",
-      "เทนมสดลงไป ตามด้วยไมโลที่ชงไว้",
-      "โรยผงไมโลหนา ๆ ด้านบนเป็นรูปภูเขาไฟ",
-      "พร้อมเสิร์ฟทันที"
+      "Brew 2 tbsp Milo powder with hot water",
+      "Prepare a glass with crushed ice",
+      "Pour fresh milk in, followed by brewed Milo",
+      "Sprinkle thick layer of Milo powder on top like a volcano",
+      "Ready to serve immediately"
     ],
     time: 10,
     difficulty: "Easy"
@@ -456,18 +456,18 @@ const RECIPES = [
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQo5EAiVi9pUwg2a0SkK9ARluIsc4yZkL_Lg&s",
     description: "Crispy deep-fried rolls filled with vegetables and meat.",
     ingredients: [
-      "แผ่นปอเปี๊ยะ 10 แผ่น",
-      "เนื้อไก่สับ 200 กรัม",
-      "แครอทขูด 50 กรัม",
-      "เห็ดหอม 5–6 ดอก",
-      "วุ้นเส้น 50 กรัม"
+      "Spring roll wrappers 10 sheets",
+      "Minced chicken 200 g",
+      "Shredded carrots 50 g",
+      "Shiitake mushrooms 5-6 pieces",
+      "Glass noodles 50 g"
     ],
     steps: [
-      "ผสมเนื้อไก่สับ แครอท เห็ดหอม วุ้นเส้นเข้าด้วยกัน",
-      "วางไส้ลงบนแผ่นปอเปี๊ยะ ม้วนให้เรียบร้อย",
-      "ตั้งกระทะ ใส่น้ำมันพืช",
-      "นำปอเปี๊ยะลงทอดจนสีทองและกรอบ",
-      "ตักขึ้นพักให้สะเด็ดน้ำมัน เสิร์ฟร้อน ๆ"
+      "Mix minced chicken, carrots, shiitake mushrooms, glass noodles together",
+      "Place filling on spring roll wrapper, roll neatly",
+      "Set up a pan, add vegetable oil",
+      "Fry spring rolls until golden and crispy",
+      "Remove and drain oil, serve hot"
     ],
     time: 35,
     difficulty: "Medium"
@@ -480,58 +480,92 @@ const RECIPES = [
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLzMeACnfFQCT2YpGUxYCY0bVY-yfsNusmQg&s",
     description: "Traditional Thai custard made with coconut milk and sugar.",
     ingredients: [
-      "ถั่วเขียวผิวดำ 200 กรัม",
-      "น้ำตาลปี๊บ 150 กรัม",
-      "กะทิ 400 มิลลิลิตร",
-      "ไข่ไก่ 3 ฟอง",
-      "ใบเตย 2–3 ใบ"
+      "Mung beans (black skin) 200 g",
+      "Palm sugar 150 g",
+      "Coconut milk 400 ml",
+      "Chicken eggs 3 pieces",
+      "Pandan leaves 2-3 leaves"
     ],
     steps: [
-      "บดถั่วเขียวให้ละเอียด พักไว้",
-      "ผสมกะทิกับน้ำตาลปี๊บและเกลือ ต้มพออุ่น",
-      "ตีไข่ไก่ แล้วเทน้ำกะทิลงไป คนเบา ๆ",
-      "ผสมถั่วเขียวบดเข้ากับส่วนผสมกะทิและไข่",
-      "เทใส่พิมพ์สำหรับนึ่ง",
-      "นึ่งในน้ำเดือดประมาณ 25–30 นาทีจนสุก",
-      "พักให้เย็นก่อนเสิร์ฟ"
+      "Grind mung beans finely, set aside",
+      "Mix coconut milk with palm sugar and salt, boil until warm",
+      "Beat chicken eggs, then pour coconut mixture in, stir gently",
+      "Mix ground mung beans with coconut milk and egg mixture",
+      "Pour into steaming molds",
+      "Steam in boiling water for about 25-30 minutes until cooked",
+      "Let cool before serving"
     ],
     time: 90,
     difficulty: "Medium"
   }
 ];
 
-/* ===================== App Logic ===================== */
-let currentRecipeId = null;
+/* ===================== APP LOGIC ===================== */
+/* ส่วนควบคุมการทำงานหลักของแอปพลิเคชัน */
 
+let currentRecipeId = null; // ตัวแปรเก็บ ID ของสูตรที่กำลังเปิดดู (null = ยังไม่ได้เปิด)
+
+// รอให้เอกสาร HTML โหลดเสร็จสมบูรณ์ก่อนรันโค้ด
 document.addEventListener("DOMContentLoaded", () => {
-  renderFeatured();
-  renderHomePreview();
-  renderRecipes(RECIPES);
+  renderFeatured(); // เรียกฟังก์ชันแสดงสูตรเด่น 4 รายการ
+  renderHomePreview(); // เรียกฟังก์ชันแสดงสูตรตัวอย่าง 8 รายการบนหน้าแรก
+  renderRecipes(RECIPES); // เรียกฟังก์ชันแสดงสูตรทั้งหมดในหน้า Recipes
 });
 
+/* ===================== NAVIGATION FUNCTION ===================== */
+/* ฟังก์ชันสำหรับเปลี่ยนหน้า (Single Page Application - SPA) */
 function navigateTo(page) {
-  document.querySelectorAll(".page-content").forEach(p => p.classList.remove("active"));
-  document.getElementById(page).classList.add("active");
+  // ขั้นตอนที่ 1: ซ่อนทุกหน้า
+  document.querySelectorAll(".page-content").forEach(p => p.classList.remove("active")); 
+  // querySelectorAll = เลือกทุก element ที่มี class "page-content"
+  // forEach = วนลูปทุกตัว
+  // classList.remove("active") = ลบ class "active" ออก (ทำให้ display: none)
+  
+  // ขั้นตอนที่ 2: แสดงเฉพาะหน้าที่เลือก
+  document.getElementById(page).classList.add("active"); 
+  // getElementById(page) = หา element ที่มี id ตรงกับ parameter page
+  // classList.add("active") = เพิ่ม class "active" (ทำให้ display: block)
 
-  document.querySelectorAll(".nav-link").forEach(link => link.classList.remove("active"));
-  const targetLink = document.querySelector(`.nav-link[onclick*="${page}"]`);
-  if (targetLink) targetLink.classList.add("active");
+  // ขั้นตอนที่ 3: อัพเดทสถานะเมนู
+  document.querySelectorAll(".nav-link").forEach(link => link.classList.remove("active")); 
+  // ลบ class "active" จากเมนูทั้งหมด (ไม่ไฮไลท์)
+  
+  const targetLink = document.querySelector(`.nav-link[onclick*="${page}"]`); 
+  // querySelector = เลือก element ตัวแรกที่ตรงเงื่อนไข
+  // [onclick*="${page}"] = หา element ที่มี attribute onclick ที่มีคำว่า page อยู่ในนั้น
+  // เช่น หา onclick="navigateTo('home')" เมื่อ page = "home"
+  
+  if (targetLink) targetLink.classList.add("active"); 
+  // ถ้าเจอเมนูที่ตรง ให้เพิ่ม class "active" (ไฮไลท์เมนู)
 
-  document.getElementById("navMenu").classList.remove("active");
+  // ขั้นตอนที่ 4: ปิดเมนูมือถือ (ถ้าเปิดอยู่)
+  document.getElementById("navMenu").classList.remove("active"); 
+  // ลบ class "active" จากเมนูมือถือ (ซ่อนเมนู)
 
+  // ขั้นตอนที่ 5: ถ้าเปิดหน้า recipes ให้เรียกฟังก์ชันกรองสูตร
   if (page === "recipes") {
-    filterRecipes();
+    filterRecipes(); // แสดงสูตรทั้งหมด (รีเซ็ตการกรอง)
   }
 }
 
+/* ฟังก์ชันเปิด/ปิดเมนูมือถือ */
 function toggleMobileMenu() {
-  document.getElementById("navMenu").classList.toggle("active");
+  document.getElementById("navMenu").classList.toggle("active"); 
+  // toggle = สลับ class "active" (ถ้ามีก็ลบ ถ้าไม่มีก็เพิ่ม)
+  // เมื่อมี class "active" → เมนูจะแสดง (display: flex)
+  // เมื่อไม่มี class "active" → เมนูจะซ่อน (display: none)
 }
 
-/* Render featured (first 4) */
+/* ===================== RENDER FEATURED (แสดงสูตรเด่น) ===================== */
+/* แสดงสูตรเด่น 4 รายการแรกบนหน้าแรก */
 function renderFeatured() {
-  const featured = RECIPES.slice(0, 4);
-  const container = document.getElementById("featuredRecipes");
+  const featured = RECIPES.slice(0, 4); 
+  // slice(0, 4) = ตัด array ตั้งแต่ตำแหน่ง 0 ถึง 3 (รวม 4 ตัว)
+  // ไม่ทำให้ array เดิมเปลี่ยนแปลง (สร้าง array ใหม่)
+  
+  const container = document.getElementById("featuredRecipes"); 
+  // หากล่อง div ที่จะใส่การ์ดสูตร
+  
   container.innerHTML = featured.map(r => `
     <div class="recipe-card" onclick="openDetail(${r.id})" title="${r.name_en} / ${r.name_th}">
       <img class="recipe-image" src="${r.image}" alt="${r.name_en}" />
@@ -541,13 +575,23 @@ function renderFeatured() {
         <div style="margin-top:8px;"><button class="view-btn">View Recipe</button></div>
       </div>
     </div>
-  `).join("");
+  `).join(""); 
+  // map(r => ...) = แปลงแต่ละ object ในอาหรายเป็น HTML string
+  // r = recipe object (แต่ละสูตร)
+  // ${r.id} = Template literal - แทนค่าตัวแปรใน string
+  // join("") = รวม array ของ string เป็น string เดียว (ไม่มีตัวคั่น)
+  // innerHTML = ใส่ HTML เข้าไปในกล่อง
 }
 
-/* Render small preview on home (first 8) */
+/* ===================== RENDER HOME PREVIEW (แสดงสูตรบนหน้าแรก) ===================== */
+/* แสดงสูตร 8 รายการแรกบนหน้าแรก */
 function renderHomePreview() {
-  const sample = RECIPES.slice(0, 8);
-  const container = document.getElementById("homeRecipesGrid");
+  const sample = RECIPES.slice(0, 8); 
+  // ตัดเอา 8 รายการแรก
+  
+  const container = document.getElementById("homeRecipesGrid"); 
+  // หากล่อง div ที่จะใส่การ์ด
+  
   container.innerHTML = sample.map(r => `
     <div class="recipe-card" onclick="openDetail(${r.id})" title="${r.name_en} / ${r.name_th}">
       <img class="recipe-image" src="${r.image}" alt="${r.name_en}" />
@@ -557,21 +601,38 @@ function renderHomePreview() {
         <div class="recipe-description">${r.description}</div>
       </div>
     </div>
-  `).join("");
+  `).join(""); 
+  // สร้าง HTML การ์ดเหมือนกับ renderFeatured แต่แสดงหมวดหมู่เพิ่ม
 }
 
-/* Render the recipes grid */
+/* ===================== RENDER RECIPES (แสดงสูตรทั้งหมด) ===================== */
+/* แสดงสูตรในหน้า Recipes (หรือผลลัพธ์การค้นหา) */
 function renderRecipes(list) {
-  const container = document.getElementById("recipesGrid");
-  const noResults = document.getElementById("noResults");
+  // list = array ของสูตรที่จะแสดง (อาจเป็นสูตรทั้งหมดหรือผลการกรอง)
   
+  const container = document.getElementById("recipesGrid"); 
+  // หากล่อง div ที่จะใส่การ์ด
+  
+  const noResults = document.getElementById("noResults"); 
+  // หา div แสดงข้อความ "No recipes found"
+  
+  // ตรวจสอบว่ามีสูตรหรือไม่
   if (list.length === 0) {
-    container.innerHTML = "";
-    noResults.style.display = "block";
-    return;
+    // ถ้าไม่มีสูตรเลย
+    container.innerHTML = ""; 
+    // ลบการ์ดทั้งหมด
+    
+    noResults.style.display = "block"; 
+    // แสดงข้อความ "No recipes found"
+    
+    return; 
+    // หยุดทำงานฟังก์ชัน (ไม่ต้องทำขั้นตอนต่อไป)
   }
   
-  noResults.style.display = "none";
+  // ถ้ามีสูตร
+  noResults.style.display = "none"; 
+  // ซ่อนข้อความ "No recipes found"
+  
   container.innerHTML = list.map(r => `
     <div class="recipe-card" onclick="openDetail(${r.id})" title="${r.name_en} / ${r.name_th}">
       <img class="recipe-image" src="${r.image}" alt="${r.name_en}" />
@@ -582,38 +643,85 @@ function renderRecipes(list) {
         <div style="margin-top:8px;"><button class="view-btn">View Recipe</button></div>
       </div>
     </div>
-  `).join("");
+  `).join(""); 
+  // สร้างการ์ดพร้อมแสดงหมวดหมู่ เวลา และความยาก
 }
 
-/* Filter recipes based on search and category */
+/* ===================== FILTER RECIPES (กรองสูตร) ===================== */
+/* กรองสูตรตามคำค้นหาและหมวดหมู่ */
 function filterRecipes() {
-  const searchValue = document.getElementById("searchInput").value.toLowerCase();
-  const categoryValue = document.getElementById("categoryFilter").value;
+  // ดึงค่าจากช่องค้นหา
+  const searchValue = document.getElementById("searchInput").value.toLowerCase(); 
+  // value = ค่าในช่อง input
+  // toLowerCase() = แปลงเป็นตัวพิมพ์เล็กทั้งหมด (เพื่อให้ค้นหาไม่สนใจตัวพิมพ์ใหญ่-เล็ก)
   
+  // ดึงค่าจาก dropdown หมวดหมู่
+  const categoryValue = document.getElementById("categoryFilter").value; 
+  // value ของ <option> ที่เลือก
+  
+  // กรองสูตรที่ตรงตามเงื่อนไข
   const filtered = RECIPES.filter(recipe => {
+    // filter() = สร้าง array ใหม่ที่มีแต่ตัวที่ตรงเงื่อนไข
+    // recipe = แต่ละสูตรที่กำลังตรวจสอบ
+    
+    // เงื่อนไขที่ 1: ตรวจสอบคำค้นหา
     const matchSearch = searchValue === "" || 
+      // ถ้าไม่ได้พิมพ์อะไร (string ว่าง) = ตรงเงื่อนไข (แสดงทั้งหมด)
+      // || = หรือ (ถ้าเงื่อนไขใดเงื่อนไขหนึ่งเป็นจริง = ผลลัพธ์เป็นจริง)
+      
       recipe.name_en.toLowerCase().includes(searchValue) ||
+      // includes() = ตรวจสอบว่ามีคำนี้อยู่ใน string หรือไม่
+      // ค้นหาจากชื่อภาษาอังกฤษ
+      
       recipe.name_th.includes(searchValue) ||
+      // ค้นหาจากชื่อภาษาไทย (ไม่ต้อง toLowerCase เพราะภาษาไทยไม่มีตัวพิมพ์ใหญ่-เล็ก)
+      
       recipe.ingredients.some(ing => ing.toLowerCase().includes(searchValue));
+      // some() = ตรวจสอบว่ามีอย่างน้อย 1 ตัวที่ตรงเงื่อนไขหรือไม่
+      // ing = แต่ละส่วนผสม
+      // ค้นหาจากส่วนผสม
     
+    // เงื่อนไขที่ 2: ตรวจสอบหมวดหมู่
     const matchCategory = categoryValue === "" || recipe.category === categoryValue;
+    // ถ้าไม่ได้เลือกหมวดหมู่ ("" = All Categories) หรือ หมวดหมู่ตรงกับที่เลือก
     
+    // ต้องตรงทั้งสองเงื่อนไข
     return matchSearch && matchCategory;
+    // && = และ (ทั้งสองเงื่อนไขต้องเป็นจริง)
+    // return true = เก็บสูตรนี้ไว้
+    // return false = ไม่เอาสูตรนี้
   });
   
-  renderRecipes(filtered);
+  // แสดงผลลัพธ์
+  renderRecipes(filtered); 
+  // ส่งสูตรที่กรองแล้วไปแสดง
 }
 
-/* Open detail page */
+/* ===================== OPEN DETAIL (เปิดหน้ารายละเอียด) ===================== */
+/* เปิดหน้ารายละเอียดสูตรอาหาร */
 function openDetail(id) {
+  // id = รหัสของสูตรที่ต้องการเปิด
+  
   const recipe = RECIPES.find(r => r.id === id);
-  if (!recipe) return;
+  // find() = หาตัวแรกที่ตรงเงื่อนไข
+  // r => r.id === id = เงื่อนไข: หาสูตรที่มี id ตรงกับ parameter
+  // คืนค่า: object ของสูตร หรือ undefined (ถ้าไม่เจอ)
   
-  currentRecipeId = id;
+  if (!recipe) return; 
+  // ถ้าไม่เจอสูตร (recipe = undefined)
+  // ! = NOT (กลับค่า: false กลายเป็น true)
+  // หยุดทำงานฟังก์ชัน
   
-  const detailCard = document.getElementById("detailCard");
+  currentRecipeId = id; 
+  // เก็บ ID ไว้ในตัวแปร global (อาจใช้ในอนาคต)
+  
+  const detailCard = document.getElementById("detailCard"); 
+  // หากล่อง div ที่จะใส่รายละเอียด
+  
+  // สร้าง HTML รายละเอียดสูตร
   detailCard.innerHTML = `
     <div class="detail-header">
+      <!-- ส่วนบน: รูป + ข้อมูลพื้นฐาน -->
       <div>
         <img class="detail-image" src="${recipe.image}" alt="${recipe.name_en}" />
       </div>
@@ -630,13 +738,16 @@ function openDetail(id) {
     </div>
     
     <div style="margin-top:2rem;">
+      <!-- ส่วนผสม -->
       <h3 style="color:var(--primary); margin-bottom:1rem; font-size:1.5rem;">🥘 Ingredients</h3>
       <div class="ingredients-list">
         ${recipe.ingredients.map(ing => `<div class="ingredient-item">${ing}</div>`).join("")}
+        <!-- map แต่ละส่วนผสมเป็น div แล้ว join รวมกัน -->
       </div>
     </div>
     
     <div style="margin-top:2rem;">
+      <!-- วิธีทำ -->
       <h3 style="color:var(--primary); margin-bottom:1rem; font-size:1.5rem;">👨‍🍳 Instructions</h3>
       <div class="steps-list">
         ${recipe.steps.map((step, idx) => `
@@ -644,98 +755,191 @@ function openDetail(id) {
             <strong style="color:var(--green);">Step ${idx + 1}:</strong> ${step}
           </div>
         `).join("")}
+        <!-- map แต่ละขั้นตอนพร้อมเลขขั้นตอน (idx เริ่มจาก 0 เลย +1) -->
       </div>
     </div>
   `;
   
-  navigateTo("detail");
+  navigateTo("detail"); 
+  // เปลี่ยนไปหน้า detail
 }
 
-/* Navigate back from detail page */
+/* ===================== NAVIGATE BACK (ย้อนกลับ) ===================== */
+/* ย้อนกลับจากหน้ารายละเอียดไปหน้ารายการสูตร */
 function navigateBack() {
-  navigateTo("recipes");
+  navigateTo("recipes"); 
+  // เรียกฟังก์ชัน navigateTo ไปหน้า recipes
 }
 
-/* Submit new recipe */
+/* ===================== SUBMIT ADD RECIPE (เพิ่มสูตรใหม่) ===================== */
+/* ฟังก์ชันจัดการเมื่อกดส่งฟอร์มเพิ่มสูตร */
 function submitAddRecipe(event) {
-  event.preventDefault();
+  event.preventDefault(); 
+  // ยกเลิกพฤติกรรมเริ่มต้นของฟอร์ม (ไม่ให้รีโหลดหน้า)
+  // preventDefault = Prevent Default = ป้องกันพฤติกรรมเริ่มต้น
   
-  const form = event.target;
-  const formData = new FormData(form);
+  const form = event.target; 
+  // event.target = element ที่เรียกฟังก์ชัน (ในกรณีนี้คือ <form>)
   
+  const formData = new FormData(form); 
+  // FormData = object พิเศษสำหรับดึงข้อมูลจากฟอร์ม
+  // สามารถดึงข้อมูลจาก input ที่มี attribute "name"
+  
+  // สร้าง object สูตรใหม่
   const newRecipe = {
-    id: RECIPES.length + 1,
-    name_en: formData.get("name_en"),
-    name_th: formData.get("name_th") || formData.get("name_en"),
+    id: RECIPES.length + 1, 
+    // ID ใหม่ = จำนวนสูตรเดิม + 1
+    
+    name_en: formData.get("name_en"), 
+    // get("name_en") = ดึงค่าจาก <input name="name_en">
+    
+    name_th: formData.get("name_th") || formData.get("name_en"), 
+    // || = OR = ถ้าไม่กรอกชื่อไทย ให้ใช้ชื่ออังกฤษแทน
+    
     category: formData.get("category"),
     image: formData.get("image"),
     description: formData.get("description"),
-    ingredients: formData.get("ingredients").split("\n").filter(i => i.trim()),
-    steps: formData.get("steps").split("\n").filter(s => s.trim()),
-    time: parseInt(formData.get("time")),
+    
+    ingredients: formData.get("ingredients").split("\n").filter(i => i.trim()), 
+    // split("\n") = แยก string ด้วยขึ้นบรรทัดใหม่ (\n) เป็น array
+    // filter(i => i.trim()) = กรองเอาเฉพาะบรรทัดที่ไม่ว่างเปล่า
+    // trim() = ตัดช่องว่างหน้าหลังออก
+    
+    steps: formData.get("steps").split("\n").filter(s => s.trim()), 
+    // เหมือนกับ ingredients
+    
+    time: parseInt(formData.get("time")), 
+    // parseInt() = แปลง string เป็น integer (จำนวนเต็ม)
+    
     difficulty: formData.get("difficulty")
   };
   
-  RECIPES.push(newRecipe);
+  RECIPES.push(newRecipe); 
+  // push() = เพิ่ม element เข้าไปท้าย array
   
-  // Show success message
+  // แสดงข้อความสำเร็จ
   showSuccessMessage("Recipe added successfully! 🎉");
   
-  // Reset form
-  form.reset();
+  // รีเซ็ตฟอร์ม
+  form.reset(); 
+  // reset() = ลบข้อมูลในฟอร์มทั้งหมด (กลับสู่ค่าเริ่มต้น)
   
-  // Update displays
-  renderFeatured();
-  renderHomePreview();
-  renderRecipes(RECIPES);
+  // อัพเดทการแสดงผล
+  renderFeatured(); 
+  // อัพเดทสูตรเด่น (อาจมีสูตรใหม่เข้ามา)
   
-  // Navigate to recipes page after a short delay
+  renderHomePreview(); 
+  // อัพเดทหน้าแรก
+  
+  renderRecipes(RECIPES); 
+  // อัพเดทหน้ารายการสูตรทั้งหมด
+  
+  // รอ 1.5 วินาที แล้วไปหน้า recipes
   setTimeout(() => {
+    // setTimeout = เรียกฟังก์ชันหลังจากผ่านเวลาที่กำหนด
     navigateTo("recipes");
-  }, 1500);
+  }, 1500); 
+  // 1500 มิลลิวินาที = 1.5 วินาที
 }
 
-/* Show success message */
+/* ===================== SHOW SUCCESS MESSAGE (แสดงข้อความสำเร็จ) ===================== */
+/* แสดงข้อความแจ้งเตือนชั่วคราว */
 function showSuccessMessage(message) {
-  const successDiv = document.createElement("div");
-  successDiv.className = "success-message";
-  successDiv.textContent = message;
-  document.body.appendChild(successDiv);
+  const successDiv = document.createElement("div"); 
+  // createElement() = สร้าง element ใหม่ (ยังไม่ได้ใส่ในหน้าเว็บ)
   
+  successDiv.className = "success-message"; 
+  // เพิ่ม class (เพื่อใช้ CSS)
+  
+  successDiv.textContent = message; 
+  // textContent = ใส่ข้อความใน element
+  
+  document.body.appendChild(successDiv); 
+  // appendChild() = เพิ่ม element เข้าไปใน <body> (ทำให้มองเห็นบนหน้าเว็บ)
+  
+  // ลบข้อความออกหลัง 3 วินาที
   setTimeout(() => {
-    successDiv.remove();
-  }, 3000);
+    successDiv.remove(); 
+    // remove() = ลบ element ออกจากหน้าเว็บ
+  }, 3000); 
+  // 3000 มิลลิวินาที = 3 วินาที
 }
 
-// ===== Visitor Counter =====
+/* ===================== VISITOR COUNTER (นับผู้เข้าชม) ===================== */
+/* นับจำนวนผู้เข้าชมและแสดงผล */
 window.addEventListener("DOMContentLoaded", function() {
-  let count = localStorage.getItem("visitorCount") || 0;
-  count++;
-  localStorage.setItem("visitorCount", count);
-  document.getElementById("visitor-count").textContent = count;
+  // window = object หลักของเบราว์เซอร์
+  // DOMContentLoaded = event ที่เกิดเมื่อ HTML โหลดเสร็จ
+  
+  let count = localStorage.getItem("visitorCount") || 0; 
+  // localStorage = พื้นที่เก็บข้อมูลในเบราว์เซอร์ (ไม่หายแม้ปิดแท็บ)
+  // getItem("key") = ดึงข้อมูลที่เก็บไว้
+  // || 0 = ถ้าไม่มีข้อมูล (null) ให้ใช้ค่า 0 แทน
+  
+  count++; 
+  // ++ = เพิ่มค่า 1 (count = count + 1)
+  
+  localStorage.setItem("visitorCount", count); 
+  // setItem("key", value) = เก็บข้อมูล
+  // เก็บค่าใหม่ทับค่าเดิม
+  
+  document.getElementById("visitor-count").textContent = count; 
+  // แสดงตัวเลขบนหน้าเว็บ
 });
-// ===== Contact Form Sanitization & Send =====
+
+/* ===================== CONTACT FORM (ฟอร์มติดต่อ) ===================== */
+/* จัดการฟอร์มติดต่อ - ทำความสะอาดข้อมูลและส่งอีเมล */
 document.getElementById("contactForm")?.addEventListener("submit", function(e) {
-  e.preventDefault();
-  const name = document.getElementById("name").value.trim();
+  // ? = Optional chaining = ถ้า element ไม่มี (null) ก็ไม่ error
+  // ป้องกัน error ในหน้าที่ไม่มีฟอร์มติดต่อ
+  
+  e.preventDefault(); 
+  // ยกเลิกการส่งฟอร์มปกติ
+  
+  // ดึงค่าจากฟอร์ม
+  const name = document.getElementById("name").value.trim(); 
+  // trim() = ตัดช่องว่างหน้าหลัง
+  
   const email = document.getElementById("email").value.trim();
   const message = document.getElementById("message").value.trim();
 
-  const sanitize = (str) => str.replace(/[<>]/g, "");
+  // ฟังก์ชันทำความสะอาดข้อมูล (ป้องกัน XSS Attack)
+  const sanitize = (str) => str.replace(/[<>]/g, ""); 
+  // replace(/[<>]/g, "") = แทนที่เครื่องหมาย < และ > ด้วย string ว่าง (ลบออก)
+  // /[<>]/g = Regular Expression
+  // [] = ตัวอักษรใดตัวหนึ่งใน []
+  // g = global = ทั้งหมด (ไม่ใช่แค่ตัวแรก)
+  // ทำไมต้องลบ < > ? เพราะใช้สร้าง HTML tag ได้ (อันตราย)
 
+  // ทำความสะอาดข้อมูลทั้งหมด
   const cleanName = sanitize(name);
   const cleanEmail = sanitize(email);
   const cleanMessage = sanitize(message);
 
+  // ตรวจสอบว่ากรอกครบหรือไม่
   if (!cleanName || !cleanEmail || !cleanMessage) {
-    alert("Please fill in all fields!");
-    return;
+    // ! = NOT = ถ้าเป็น string ว่าง ("")
+    alert("Please fill in all fields!"); 
+    // alert() = แสดง popup แจ้งเตือน
+    return; 
+    // หยุดทำงาน
   }
 
+  // เปิดโปรแกรมอีเมลของผู้ใช้
   window.location.href = `mailto:${cleanEmail}?subject=Message from ${encodeURIComponent(cleanName)}&body=${encodeURIComponent(cleanMessage)}`;
-  this.reset();
+  // mailto: = protocol สำหรับส่งอีเมล
+  // ?subject= = หัวข้ออีเมล
+  // &body= = เนื้อหาอีเมล
+  // encodeURIComponent() = แปลง string ให้ใช้ใน URL ได้ (เช่น เว้นวรรคเป็น %20)
+  
+  this.reset(); 
+  // this = ฟอร์ม
+  // รีเซ็ตฟอร์ม
 });
-// ===== FADE-IN / OUT IMAGE CAROUSEL =====
+
+/* ===================== IMAGE CAROUSEL (สไลด์โชว์รูป)*/
+ //===== FADE-IN / OUT IMAGE CAROUSEL =====
+ 
 document.addEventListener("DOMContentLoaded", function () {
   const slides = document.querySelectorAll(".carousel img");
   let index = 0;

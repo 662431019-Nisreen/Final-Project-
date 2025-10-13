@@ -1,740 +1,776 @@
 /* ==================== RESET & VARIABLES ==================== */
+/* รีเซ็ต margin/padding ของเบราว์เซอร์และกำหนดตัวแปรสี */
+
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+    margin: 0; /* ลบระยะขอบนอกทั้งหมด */
+    padding: 0; /* ลบระยะขอบในทั้งหมด */
+    box-sizing: border-box; /* นับ padding/border รวมในความกว้าง */
 }
 
+/* ตัวแปรสี (CSS Variables) เรียกใช้ด้วย var(--ชื่อตัวแปร) */
 :root {
-    --primary: #8b6f47;
-    --primary-dark: #6b5437;
-    --secondary: #a0826d;
-    --accent: #d4a574;
-    --green: #7d9b6f;
-    --green-dark: #5d7b4f;
-    --cream: #f9f6f1;
-    --beige: #f5e6d3;
-    --brown-light: #dcc5a8;
-    --text-dark: #3e2f20;
-    --text-medium: #6b5737;
-    --text-light: #8b7355;
-    --white: #ffffff;
-    --shadow: rgba(139, 111, 71, 0.15);
-    --shadow-lg: rgba(139, 111, 71, 0.25);
+    --primary: #8b6f47; /* สีหลัก (น้ำตาลอ่อน) */
+    --primary-dark: #6b5437; /* สีน้ำตาลเข้ม */
+    --secondary: #a0826d; /* สีรอง */
+    --accent: #d4a574; /* สีเน้น */
+    --green: #7d9b6f; /* สีเขียว */
+    --green-dark: #5d7b4f; /* สีเขียวเข้ม */
+    --cream: #f9f6f1; /* สีครีม (พื้นหลัง) */
+    --beige: #f5e6d3; /* สีเบจ */
+    --brown-light: #dcc5a8; /* สีน้ำตาลอ่อน */
+    --text-dark: #3e2f20; /* สีตัวอักษรเข้ม */
+    --text-medium: #6b5737; /* สีตัวอักษรกลาง */
+    --text-light: #8b7355; /* สีตัวอักษรอ่อน */
+    --white: #ffffff; /* สีขาว */
+    --shadow: rgba(139, 111, 71, 0.15); /* เงาอ่อน */
+    --shadow-lg: rgba(139, 111, 71, 0.25); /* เงาเข้ม */
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: var(--cream);
-    color: var(--text-dark);
-    line-height: 1.6;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* ฟอนต์หลัก */
+    background: var(--cream); /* พื้นหลังสีครีม */
+    color: var(--text-dark); /* สีตัวอักษรเข้ม */
+    line-height: 1.6; /* ระยะห่างบรรทัด 1.6 เท่า */
 }
 
 /* ==================== NAVIGATION ==================== */
+/* แถบเมนูด้านบน */
+
 .navbar {
-    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-    padding: 1rem 0;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    box-shadow: 0 4px 20px var(--shadow);
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); /* ไล่สีจากน้ำตาลเข้มไปอ่อน */
+    padding: 1rem 0; /* ระยะขอบในบนล่าง */
+    position: sticky; /* ติดด้านบนเมื่อเลื่อน */
+    top: 0; /* ติดที่ด้านบนสุด */
+    z-index: 1000; /* อยู่บนสุด (เลขยิ่งมากยิ่งบน) */
+    box-shadow: 0 4px 20px var(--shadow); /* เงาด้านล่าง */
 }
 
 .nav-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 2rem;
+    max-width: 1200px; /* ความกว้างสูงสุด */
+    margin: 0 auto; /* จัดกึ่งกลาง */
+    display: flex; /* จัดเรียงแบบ flexbox */
+    justify-content: space-between; /* ดันซ้าย-ขวาสุด */
+    align-items: center; /* จัดกึ่งกลางแนวตั้ง */
+    padding: 0 2rem; /* ระยะขอบในซ้ายขวา */
 }
 
 .nav-logo {
-    font-size: 1.8rem;
-    font-weight: bold;
-    color: var(--white);
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    transition: transform 0.3s ease;
+    font-size: 1.8rem; /* ขนาดตัวอักษร */
+    font-weight: bold; /* ตัวหนา */
+    color: var(--white); /* สีขาว */
+    text-decoration: none; /* ไม่ขีดเส้นใต้ */
+    display: flex; /* จัดเรียงแบบ flexbox */
+    align-items: center; /* จัดกึ่งกลางแนวตั้ง */
+    gap: 0.5rem; /* ระยะห่างระหว่างไอคอนกับข้อความ */
+    transition: transform 0.3s ease; /* เคลื่อนไหวช้า 0.3 วินาที */
 }
 
 .nav-logo:hover {
-    transform: scale(1.05);
+    transform: scale(1.05); /* ขยายเมื่อ hover (ชี้เมาส์) */
 }
 
 .nav-menu {
-    display: flex;
-    gap: 2rem;
-    list-style: none;
+    display: flex; /* จัดเรียงแนวนอน */
+    gap: 2rem; /* ระยะห่างระหว่างเมนู */
+    list-style: none; /* ไม่มีจุดหรือตัวเลขหน้ารายการ */
 }
 
 .nav-link {
-    color: var(--white);
-    text-decoration: none;
-    padding: 0.5rem 1rem;
-    border-radius: 25px;
-    transition: all 0.3s ease;
-    font-weight: 500;
-    font-size: 1.05rem;
+    color: var(--white); /* สีขาว */
+    text-decoration: none; /* ไม่ขีดเส้นใต้ */
+    padding: 0.5rem 1rem; /* ระยะขอบใน */
+    border-radius: 25px; /* มุมโค้ง */
+    transition: all 0.3s ease; /* เคลื่อนไหวช้า */
+    font-weight: 500; /* น้ำหนักฟอนต์ */
+    font-size: 1.05rem; /* ขนาดฟอนต์ */
 }
 
 .nav-link:hover,
 .nav-link.active {
-    background: rgba(255, 255, 255, 0.2);
-    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.2); /* พื้นหลังขาวโปร่งใส 20% */
+    transform: translateY(-2px); /* ยกขึ้น 2px */
 }
 
 .mobile-menu-btn {
-    display: none;
-    background: none;
-    border: none;
-    color: var(--white);
-    font-size: 1.8rem;
-    cursor: pointer;
+    display: none; /* ซ่อนไว้ตอนเริ่มต้น */
+    background: none; /* ไม่มีพื้นหลัง */
+    border: none; /* ไม่มีขอบ */
+    color: var(--white); /* สีขาว */
+    font-size: 1.8rem; /* ขนาดใหญ่ */
+    cursor: pointer; /* เมาส์เป็นมือชี้ */
 }
 
 /* ==================== HERO SECTION ==================== */
+/* ส่วนแบนเนอร์ใหญ่ */
+
 .hero {
-    background: linear-gradient(135deg, var(--primary) 0%, var(--green-dark) 100%);
-    color: var(--white);
-    padding: 5rem 2rem;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--green-dark) 100%); /* ไล่สีน้ำตาลไปเขียว */
+    color: var(--white); /* ตัวอักษรสีขาว */
+    padding: 5rem 2rem; /* ระยะขอบในบนล่าง 5rem ซ้ายขวา 2rem */
+    text-align: center; /* จัดกึ่งกลาง */
+    position: relative; /* สำหรับวาง absolute ข้างใน */
+    overflow: hidden; /* ซ่อนส่วนที่ล้น */
 }
-/* ===== HERO CAROUSEL STYLES ===== */
+
 /* ===== HERO CAROUSEL (FADE EFFECT) ===== */
+/* สไลด์โชว์แบบ fade in/out */
+
 .carousel {
-  position: relative;
-  height: 500px;
-  overflow: hidden;
+  position: relative; /* สำหรับวาง absolute */
+  height: 500px; /* ความสูงคงที่ */
+  overflow: hidden; /* ซ่อนส่วนที่ล้น */
 }
 
 .carousel .slides {
-  position: relative;
-  height: 100%;
+  position: relative; /* สำหรับวางรูป */
+  height: 100%; /* สูงเต็ม */
 }
 
 .carousel img {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 500px;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 1s ease-in-out;
+  position: absolute; /* ซ้อนทับกัน */
+  top: 0; /* ชิดบน */
+  left: 0; /* ชิดซ้าย */
+  width: 100%; /* กว้างเต็ม */
+  height: 500px; /* สูงคงที่ */
+  object-fit: cover; /* ครอบตัดให้พอดี ไม่บิดเบี้ยว */
+  opacity: 0; /* โปร่งใส (ไม่เห็น) */
+  transition: opacity 1s ease-in-out; /* ค่อย ๆ ปรากฏ 1 วินาที */
 }
 
 .carousel img.active {
-  opacity: 1;
+  opacity: 1; /* ชัดเจน (เห็น) */
 }
 
 .hero-content {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  color: white;
-  text-align: center;
-  z-index: 2;
-  background: rgba(0, 0, 0, 0.45);
-  padding: 2rem 3rem;
-  border-radius: 20px;
-  backdrop-filter: blur(4px);
+  position: absolute; /* ลอยทับรูป */
+  top: 50%; /* จากด้านบน 50% */
+  left: 50%; /* จากด้านซ้าย 50% */
+  transform: translate(-50%, -50%); /* ดึงกลับมาครึ่งหนึ่งเพื่อจัดกึ่งกลางสมบูรณ์ */
+  color: white; /* ตัวอักษรสีขาว */
+  text-align: center; /* จัดกึ่งกลาง */
+  z-index: 2; /* อยู่บนรูป */
+  background: rgba(0, 0, 0, 0.45); /* พื้นดำโปร่งใส 45% */
+  padding: 2rem 3rem; /* ระยะขอบใน */
+  border-radius: 20px; /* มุมโค้ง */
+  backdrop-filter: blur(4px); /* เบลอพื้นหลัง */
 }
 
 .visitor-counter {
-  text-align: center;
-  margin-top: 2rem;
-  background: var(--white);
-  padding: 1rem 1.2rem;
-  border-radius: 12px;
-  width: fit-content;
-  margin-left: auto;
-  margin-right: auto;
-  box-shadow: 0 4px 10px var(--shadow);
+  text-align: center; /* จัดกึ่งกลาง */
+  margin-top: 2rem; /* ระยะห่างด้านบน */
+  background: var(--white); /* พื้นสีขาว */
+  padding: 1rem 1.2rem; /* ระยะขอบใน */
+  border-radius: 12px; /* มุมโค้ง */
+  width: fit-content; /* กว้างพอดีเนื้อหา */
+  margin-left: auto; /* จัดกึ่งกลางด้วย auto */
+  margin-right: auto; /* จัดกึ่งกลางด้วย auto */
+  box-shadow: 0 4px 10px var(--shadow); /* เงา */
 }
 
 /* ==================== BUTTONS ==================== */
+/* ปุ่มต่าง ๆ */
+
 .btn {
-    padding: 1rem 2rem;
-    border: none;
-    border-radius: 30px;
-    font-size: 1.1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    text-decoration: none;
-    display: inline-block;
+    padding: 1rem 2rem; /* ระยะขอบใน */
+    border: none; /* ไม่มีขอบ */
+    border-radius: 30px; /* มุมโค้งมาก */
+    font-size: 1.1rem; /* ขนาดฟอนต์ */
+    font-weight: 600; /* น้ำหนักฟอนต์ */
+    cursor: pointer; /* เมาส์เป็นมือชี้ */
+    transition: all 0.3s ease; /* เคลื่อนไหวช้า */
+    text-decoration: none; /* ไม่ขีดเส้นใต้ */
+    display: inline-block; /* แสดงแบบบล็อคในบรรทัด */
 }
 
 .btn-primary {
-    background: var(--white);
-    color: var(--primary);
-    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+    background: var(--white); /* พื้นสีขาว */
+    color: var(--primary); /* ตัวอักษรสีน้ำตาล */
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3); /* เงาขาว */
 }
 
 .btn-primary:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.4);
+    transform: translateY(-3px); /* ยกขึ้น 3px เมื่อ hover */
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.4); /* เงาเข้มขึ้น */
 }
 
 .btn-secondary {
-    background: transparent;
-    color: var(--white);
-    border: 2px solid var(--white);
+    background: transparent; /* พื้นโปร่งใส */
+    color: var(--white); /* ตัวอักษรสีขาว */
+    border: 2px solid var(--white); /* ขอบสีขาว */
 }
 
 .btn-secondary:hover {
-    background: var(--white);
-    color: var(--primary);
-    transform: translateY(-3px);
+    background: var(--white); /* พื้นเปลี่ยนเป็นขาว */
+    color: var(--primary); /* ตัวอักษรเปลี่ยนเป็นน้ำตาล */
+    transform: translateY(-3px); /* ยกขึ้น */
 }
 
 .btn-accent {
-    background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
-    color: var(--white);
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%); /* ไล่สีเขียว */
+    color: var(--white); /* ตัวอักษรสีขาว */
 }
 
 .btn-accent:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 20px var(--shadow-lg);
+    transform: translateY(-3px); /* ยกขึ้น */
+    box-shadow: 0 6px 20px var(--shadow-lg); /* เงาเข้ม */
 }
 
 /* ==================== CONTAINER ==================== */
+/* กล่องหลักสำหรับเนื้อหา */
+
 .container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 3rem 2rem;
+    max-width: 1200px; /* ความกว้างสูงสุด */
+    margin: 0 auto; /* จัดกึ่งกลาง */
+    padding: 3rem 2rem; /* ระยะขอบใน */
 }
 
 .page-content {
-    display: none;
-    animation: fadeIn 0.5s ease;
+    display: none; /* ซ่อนทุกหน้าตอนเริ่มต้น */
+    animation: fadeIn 0.5s ease; /* ใช้ animation fadeIn */
 }
 
 .page-content.active {
-    display: block;
+    display: block; /* แสดงเฉพาะหน้าที่มี class active */
 }
 
+/* สร้าง animation ค่อย ๆ ปรากฏ */
 @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from { opacity: 0; } /* เริ่มจากโปร่งใส */
+    to { opacity: 1; } /* จบที่ชัดเจน */
 }
 
 /* ==================== FEATURED SECTION ==================== */
+/* กล่องส่วนเด่น */
+
 .featured-section {
-    background: var(--white);
-    padding: 2.5rem;
-    border-radius: 20px;
-    box-shadow: 0 8px 30px var(--shadow);
-    margin-bottom: 3rem;
+    background: var(--white); /* พื้นสีขาว */
+    padding: 2.5rem; /* ระยะขอบใน */
+    border-radius: 20px; /* มุมโค้ง */
+    box-shadow: 0 8px 30px var(--shadow); /* เงา */
+    margin-bottom: 3rem; /* ระยะห่างด้านล่าง */
 }
 
 .section-title {
-    font-size: 2.2rem;
-    color: var(--primary);
-    margin-bottom: 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
+    font-size: 2.2rem; /* ขนาดฟอนต์ใหญ่ */
+    color: var(--primary); /* สีน้ำตาล */
+    margin-bottom: 1.5rem; /* ระยะห่างด้านล่าง */
+    display: flex; /* จัดเรียงแบบ flex */
+    align-items: center; /* จัดกึ่งกลางแนวตั้ง */
+    gap: 0.8rem; /* ระยะห่างระหว่างไอคอนกับข้อความ */
 }
 
 .featured-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 2rem;
-    margin-top: 2rem;
+    display: grid; /* ใช้ CSS Grid */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* แบ่งคอลัมน์อัตโนมัติ ขั้นต่ำ 280px */
+    gap: 2rem; /* ระยะห่างระหว่างการ์ด */
+    margin-top: 2rem; /* ระยะห่างด้านบน */
 }
 
 /* ==================== SEARCH SECTION ==================== */
+/* ส่วนค้นหาและกรอง */
+
 .search-section {
-    background: var(--white);
-    padding: 2rem;
-    border-radius: 20px;
-    box-shadow: 0 8px 30px var(--shadow);
-    margin-bottom: 3rem;
+    background: var(--white); /* พื้นสีขาว */
+    padding: 2rem; /* ระยะขอบใน */
+    border-radius: 20px; /* มุมโค้ง */
+    box-shadow: 0 8px 30px var(--shadow); /* เงา */
+    margin-bottom: 3rem; /* ระยะห่างด้านล่าง */
 }
 
 .search-box {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
+    display: flex; /* จัดเรียงแนวนอน */
+    gap: 1rem; /* ระยะห่าง */
+    flex-wrap: wrap; /* ขึ้นบรรทัดใหม่ถ้าหน้าจอเล็ก */
 }
 
 .search-input {
-    flex: 1;
-    min-width: 250px;
-    padding: 1rem 1.5rem;
-    border: 2px solid var(--brown-light);
-    border-radius: 30px;
-    font-size: 1.05rem;
-    transition: all 0.3s ease;
-    background: var(--cream);
+    flex: 1; /* ขยายเต็มที่ */
+    min-width: 250px; /* ความกว้างขั้นต่ำ */
+    padding: 1rem 1.5rem; /* ระยะขอบใน */
+    border: 2px solid var(--brown-light); /* ขอบสีน้ำตาล */
+    border-radius: 30px; /* มุมโค้งมาก */
+    font-size: 1.05rem; /* ขนาดฟอนต์ */
+    transition: all 0.3s ease; /* เคลื่อนไหวช้า */
+    background: var(--cream); /* พื้นสีครีม */
 }
 
 .search-input:focus {
-    outline: none;
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(139, 111, 71, 0.1);
+    outline: none; /* ลบขอบสีน้ำเงินของเบราว์เซอร์ */
+    border-color: var(--primary); /* เปลี่ยนสีขอบเป็นน้ำตาล */
+    box-shadow: 0 0 0 3px rgba(139, 111, 71, 0.1); /* เงารอบ ๆ */
 }
 
 .filter-select {
-    padding: 1rem 1.5rem;
-    border: 2px solid var(--brown-light);
-    border-radius: 30px;
-    font-size: 1.05rem;
-    cursor: pointer;
-    background: var(--cream);
-    min-width: 180px;
+    padding: 1rem 1.5rem; /* ระยะขอบใน */
+    border: 2px solid var(--brown-light); /* ขอบสีน้ำตาล */
+    border-radius: 30px; /* มุมโค้ง */
+    font-size: 1.05rem; /* ขนาดฟอนต์ */
+    cursor: pointer; /* เมาส์เป็นมือชี้ */
+    background: var(--cream); /* พื้นสีครีม */
+    min-width: 180px; /* ความกว้างขั้นต่ำ */
 }
 
 /* ==================== RECIPE CARDS ==================== */
-/* Default grid — desktop will use 4 columns */
+/* การ์ดแสดงสูตรอาหาร */
+
+/* Default grid — desktop จะแสดง 4 คอลัมน์ */
 .recipes-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr); /* 4 cards per row on desktop */
-    gap: 2.5rem;
+    display: grid; /* ใช้ CSS Grid */
+    grid-template-columns: repeat(4, 1fr); /* 4 คอลัมน์เท่า ๆ กัน */
+    gap: 2.5rem; /* ระยะห่างระหว่างการ์ด */
 }
 
-/* Make cards responsive */
+/* ปรับการ์ดให้ responsive ตามขนาดหน้าจอ */
 @media (max-width: 1150px) {
     .recipes-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, 1fr); /* 3 คอลัมน์ */
     }
 }
 @media (max-width: 900px) {
     .recipes-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, 1fr); /* 2 คอลัมน์ */
     }
 }
 @media (max-width: 600px) {
     .recipes-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr; /* 1 คอลัมน์ */
     }
 }
 
 .recipe-card {
-    background: var(--white);
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 8px 25px var(--shadow);
-    transition: all 0.4s ease;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    animation: fadeIn 0.6s ease;
-    height: 100%;
+    background: var(--white); /* พื้นสีขาว */
+    border-radius: 20px; /* มุมโค้ง */
+    overflow: hidden; /* ซ่อนส่วนที่ล้น */
+    box-shadow: 0 8px 25px var(--shadow); /* เงา */
+    transition: all 0.4s ease; /* เคลื่อนไหวช้า */
+    cursor: pointer; /* เมาส์เป็นมือชี้ */
+    display: flex; /* จัดเรียงแบบ flex */
+    flex-direction: column; /* จัดเรียงแนวตั้ง */
+    animation: fadeIn 0.6s ease; /* ใช้ animation fadeIn */
+    height: 100%; /* สูงเต็ม */
 }
 
 .recipe-card:hover {
-    transform: translateY(-12px) scale(1.02);
-    box-shadow: 0 15px 40px var(--shadow-lg);
+    transform: translateY(-12px) scale(1.02); /* ยกขึ้น 12px และขยาย 2% */
+    box-shadow: 0 15px 40px var(--shadow-lg); /* เงาเข้มขึ้น */
 }
 
-/* Ensure image placeholders are same size and consistent */
+/* รูปภาพสูตร - ขนาดเท่ากันทุกการ์ด */
 .recipe-image {
-    width: 100%;
-    height: 200px; /* fixed height for uniform cards */
-    object-fit: cover;
-    transition: transform 0.5s ease;
-    display: block;
+    width: 100%; /* กว้างเต็ม */
+    height: 200px; /* สูงคงที่ 200px */
+    object-fit: cover; /* ครอบตัดให้พอดี */
+    transition: transform 0.5s ease; /* เคลื่อนไหวช้า */
+    display: block; /* แสดงแบบบล็อค */
 }
 
 .recipe-card:hover .recipe-image {
-    transform: scale(1.05);
+    transform: scale(1.05); /* ขยายรูป 5% เมื่อ hover การ์ด */
 }
 
 .recipe-content {
-    padding: 1.2rem 1.4rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    flex: 1;
+    padding: 1.2rem 1.4rem; /* ระยะขอบใน */
+    display: flex; /* จัดเรียงแบบ flex */
+    flex-direction: column; /* จัดเรียงแนวตั้ง */
+    gap: 0.6rem; /* ระยะห่าง */
+    flex: 1; /* ขยายเต็มที่ */
 }
 
 .recipe-title {
-    font-size: 1.05rem;
-    color: var(--primary);
-    margin-bottom: 0.2rem;
-    font-weight: 700;
-    display: flex;
-    align-items: baseline;
-    gap: 0.6rem;
+    font-size: 1.05rem; /* ขนาดฟอนต์ */
+    color: var(--primary); /* สีน้ำตาล */
+    margin-bottom: 0.2rem; /* ระยะห่างด้านล่าง */
+    font-weight: 700; /* ตัวหนามาก */
+    display: flex; /* จัดเรียงแบบ flex */
+    align-items: baseline; /* จัดชิดด้านล่าง */
+    gap: 0.6rem; /* ระยะห่าง */
 }
 
 .recipe-subtitle {
-    font-size: 0.95rem;
-    color: var(--text-medium);
+    font-size: 0.95rem; /* ขนาดฟอนต์เล็กกว่า */
+    color: var(--text-medium); /* สีตัวอักษรกลาง */
 }
 
 .recipe-description {
-    color: var(--text-medium);
-    margin-bottom: 1.2rem;
-    font-size: 0.95rem;
-    line-height: 1.4;
-    flex: 1;
+    color: var(--text-medium); /* สีตัวอักษรกลาง */
+    margin-bottom: 1.2rem; /* ระยะห่างด้านล่าง */
+    font-size: 0.95rem; /* ขนาดฟอนต์ */
+    line-height: 1.4; /* ระยะห่างบรรทัด */
+    flex: 1; /* ขยายเต็มที่ */
 }
 
 .recipe-meta {
-    display: flex;
-    gap: 1rem;
-    margin-bottom: 1rem;
-    flex-wrap: wrap;
-    font-size: 0.9rem;
-    color: var(--text-light);
+    display: flex; /* จัดเรียงแนวนอน */
+    gap: 1rem; /* ระยะห่าง */
+    margin-bottom: 1rem; /* ระยะห่างด้านล่าง */
+    flex-wrap: wrap; /* ขึ้นบรรทัดใหม่ถ้าไม่พอ */
+    font-size: 0.9rem; /* ขนาดฟอนต์เล็ก */
+    color: var(--text-light); /* สีตัวอักษรอ่อน */
 }
 
 .recipe-tags {
-    display: flex;
-    gap: 0.6rem;
-    flex-wrap: wrap;
-    margin-bottom: 1.2rem;
+    display: flex; /* จัดเรียงแนวนอน */
+    gap: 0.6rem; /* ระยะห่าง */
+    flex-wrap: wrap; /* ขึ้นบรรทัดใหม่ */
+    margin-bottom: 1.2rem; /* ระยะห่างด้านล่าง */
 }
 
 .tag {
-    background: var(--beige);
-    color: var(--text-medium);
-    padding: 0.3rem 0.8rem;
-    border-radius: 20px;
-    font-size: 0.85rem;
+    background: var(--beige); /* พื้นสีเบจ */
+    color: var(--text-medium); /* ตัวอักษรสีกลาง */
+    padding: 0.3rem 0.8rem; /* ระยะขอบใน */
+    border-radius: 20px; /* มุมโค้ง */
+    font-size: 0.85rem; /* ขนาดฟอนต์เล็ก */
 }
 
 .view-btn {
-    width: 100%;
-    padding: 0.9rem;
-    background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
-    color: var(--white);
-    border: none;
-    border-radius: 12px;
-    font-size: 1.0rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
+    width: 100%; /* กว้างเต็ม */
+    padding: 0.9rem; /* ระยะขอบใน */
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%); /* ไล่สีเขียว */
+    color: var(--white); /* ตัวอักษรสีขาว */
+    border: none; /* ไม่มีขอบ */
+    border-radius: 12px; /* มุมโค้ง */
+    font-size: 1.0rem; /* ขนาดฟอนต์ */
+    font-weight: 600; /* ตัวหนา */
+    cursor: pointer; /* เมาส์เป็นมือชี้ */
+    transition: all 0.3s ease; /* เคลื่อนไหวช้า */
 }
 
 /* ==================== MODAL (not used for detail) ==================== */
+/* Modal popup (ไม่ได้ใช้ในโปรเจคนี้) */
+
 .modal {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(62, 47, 32, 0.85);
-    z-index: 2000;
-    overflow-y: auto;
-    animation: fadeIn 0.3s ease;
+    display: none; /* ซ่อนไว้ */
+    position: fixed; /* ตำแหน่งคงที่ */
+    top: 0; /* ชิดบน */
+    left: 0; /* ชิดซ้าย */
+    width: 100%; /* กว้างเต็ม */
+    height: 100%; /* สูงเต็ม */
+    background: rgba(62, 47, 32, 0.85); /* พื้นดำโปร่งใส */
+    z-index: 2000; /* อยู่บนสุด */
+    overflow-y: auto; /* เลื่อนได้ */
+    animation: fadeIn 0.3s ease; /* ค่อย ๆ ปรากฏ */
 }
 
 .modal.active {
-    display: flex;
-    justify-content: center;
-    align-items: start;
-    padding: 2rem;
+    display: flex; /* แสดงเป็น flex */
+    justify-content: center; /* จัดกึ่งกลางแนวนอน */
+    align-items: start; /* ชิดด้านบน */
+    padding: 2rem; /* ระยะขอบใน */
 }
 
 .modal-content {
-    background: var(--white);
-    border-radius: 25px;
-    max-width: 900px;
-    width: 100%;
-    position: relative;
-    margin: 2rem auto;
-    animation: slideUp 0.4s ease;
+    background: var(--white); /* พื้นสีขาว */
+    border-radius: 25px; /* มุมโค้งมาก */
+    max-width: 900px; /* ความกว้างสูงสุด */
+    width: 100%; /* กว้างเต็ม */
+    position: relative; /* สำหรับวาง absolute */
+    margin: 2rem auto; /* จัดกึ่งกลาง */
+    animation: slideUp 0.4s ease; /* ใช้ animation slideUp */
 }
 
+/* สร้าง animation เลื่อนขึ้น */
 @keyframes slideUp {
     from {
-        transform: translateY(50px);
-        opacity: 0;
+        transform: translateY(50px); /* เริ่มต่ำกว่า 50px */
+        opacity: 0; /* โปร่งใส */
     }
     to {
-        transform: translateY(0);
-        opacity: 1;
+        transform: translateY(0); /* กลับตำแหน่งปกติ */
+        opacity: 1; /* ชัดเจน */
     }
 }
 
 /* ==================== DETAIL PAGE CONTENT ==================== */
+/* หน้ารายละเอียดสูตร */
+
 .detail-header {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-    align-items: start;
+    display: grid; /* ใช้ CSS Grid */
+    grid-template-columns: 1fr 1fr; /* 2 คอลัมน์เท่า ๆ กัน */
+    gap: 1.5rem; /* ระยะห่าง */
+    align-items: start; /* ชิดด้านบน */
 }
 
 @media (max-width: 900px) {
     .detail-header {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr; /* 1 คอลัมน์เมื่อหน้าจอเล็ก */
     }
 }
 
 .detail-image {
-    width: 100%;
-    max-height: 420px;
-    object-fit: cover;
-    border-radius: 12px;
+    width: 100%; /* กว้างเต็ม */
+    max-height: 420px; /* สูงสูงสุด */
+    object-fit: cover; /* ครอบตัดให้พอดี */
+    border-radius: 12px; /* มุมโค้ง */
 }
 
 .detail-title {
-    font-size: 2rem;
-    color: var(--primary);
-    margin-bottom: 0.6rem;
+    font-size: 2rem; /* ขนาดฟอนต์ใหญ่ */
+    color: var(--primary); /* สีน้ำตาล */
+    margin-bottom: 0.6rem; /* ระยะห่างด้านล่าง */
 }
 
 .detail-sub {
-    color: var(--text-medium);
-    margin-bottom: 1rem;
-    font-size: 1rem;
+    color: var(--text-medium); /* สีตัวอักษรกลาง */
+    margin-bottom: 1rem; /* ระยะห่างด้านล่าง */
+    font-size: 1rem; /* ขนาดฟอนต์ */
 }
 
 .ingredients-list,
 .steps-list {
-    background: var(--cream);
-    padding: 1.8rem;
-    border-radius: 12px;
-    border-left: 5px solid var(--green);
-    margin-bottom: 1rem;
+    background: var(--cream); /* พื้นสีครีม */
+    padding: 1.8rem; /* ระยะขอบใน */
+    border-radius: 12px; /* มุมโค้ง */
+    border-left: 5px solid var(--green); /* ขอบซ้ายสีเขียว */
+    margin-bottom: 1rem; /* ระยะห่างด้านล่าง */
 }
 
 .ingredient-item {
-    margin-bottom: 0.6rem;
-    padding-left: 1.2rem;
-    position: relative;
-    color: var(--text-medium);
+    margin-bottom: 0.6rem; /* ระยะห่างด้านล่าง */
+    padding-left: 1.2rem; /* ระยะขอบซ้าย (สำหรับจุด) */
+    position: relative; /* สำหรับวาง absolute */
+    color: var(--text-medium); /* สีตัวอักษรกลาง */
 }
 
 .ingredient-item::before {
-    content: '•';
-    position: absolute;
-    left: 0;
-    color: var(--green);
+    content: '•'; /* สร้างจุดหน้ารายการ */
+    position: absolute; /* ตำแหน่งสัมบูรณ์ */
+    left: 0; /* ชิดซ้าย */
+    color: var(--green); /* สีเขียว */
 }
 
 .step-item {
-    padding: 1rem;
-    background: var(--white);
-    border-radius: 8px;
-    margin-bottom: 0.8rem;
-    border-left: 4px solid var(--green);
+    padding: 1rem; /* ระยะขอบใน */
+    background: var(--white); /* พื้นสีขาว */
+    border-radius: 8px; /* มุมโค้ง */
+    margin-bottom: 0.8rem; /* ระยะห่างด้านล่าง */
+    border-left: 4px solid var(--green); /* ขอบซ้ายสีเขียว */
 }
 
 /* ==================== FORM ==================== */
+/* ฟอร์มเพิ่มสูตร */
+
 .add-recipe-form {
-    background: var(--white);
-    padding: 2.5rem;
-    border-radius: 20px;
-    box-shadow: 0 8px 30px var(--shadow);
-    max-width: 700px;
-    margin: 0 auto;
+    background: var(--white); /* พื้นสีขาว */
+    padding: 2.5rem; /* ระยะขอบใน */
+    border-radius: 20px; /* มุมโค้ง */
+    box-shadow: 0 8px 30px var(--shadow); /* เงา */
+    max-width: 700px; /* ความกว้างสูงสุด */
+    margin: 0 auto; /* จัดกึ่งกลาง */
 }
 
 .form-group {
-    margin-bottom: 1.8rem;
+    margin-bottom: 1.8rem; /* ระยะห่างด้านล่าง */
 }
 
 .form-group label {
-    display: block;
-    margin-bottom: 0.6rem;
-    color: var(--primary);
-    font-weight: 600;
-    font-size: 1.05rem;
+    display: block; /* แสดงแบบบล็อค */
+    margin-bottom: 0.6rem; /* ระยะห่างด้านล่าง */
+    color: var(--primary); /* สีน้ำตาล */
+    font-weight: 600; /* ตัวหนา */
+    font-size: 1.05rem; /* ขนาดฟอนต์ */
 }
 
 .form-control {
-    width: 100%;
-    padding: 0.9rem 1.2rem;
-    border: 2px solid var(--brown-light);
-    border-radius: 12px;
-    font-size: 1rem;
-    transition: all 0.3s ease;
-    background: var(--cream);
+    width: 100%; /* กว้างเต็ม */
+    padding: 0.9rem 1.2rem; /* ระยะขอบใน */
+    border: 2px solid var(--brown-light); /* ขอบสีน้ำตาล */
+    border-radius: 12px; /* มุมโค้ง */
+    font-size: 1rem; /* ขนาดฟอนต์ */
+    transition: all 0.3s ease; /* เคลื่อนไหวช้า */
+    background: var(--cream); /* พื้นสีครีม */
 }
 
 .form-control:focus {
-    outline: none;
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(139, 111, 71, 0.1);
-    background: var(--white);
+    outline: none; /* ลบขอบสีน้ำเงิน */
+    border-color: var(--primary); /* เปลี่ยนสีขอบเป็นน้ำตาล */
+    box-shadow: 0 0 0 3px rgba(139, 111, 71, 0.1); /* เงารอบ ๆ */
+    background: var(--white); /* พื้นเปลี่ยนเป็นขาว */
 }
 
 textarea.form-control {
-    resize: vertical;
-    min-height: 120px;
+    resize: vertical; /* ปรับขนาดได้เฉพาะแนวตั้ง */
+    min-height: 120px; /* ความสูงขั้นต่ำ */
 }
 
 .form-hint {
-    font-size: 0.9rem;
-    color: var(--text-light);
-    margin-top: 0.4rem;
+    font-size: 0.9rem; /* ขนาดฟอนต์เล็ก */
+    color: var(--text-light); /* สีตัวอักษรอ่อน */
+    margin-top: 0.4rem; /* ระยะห่างด้านบน */
 }
 
-/* About Page Styles */
+/* ==================== ABOUT PAGE STYLES ==================== */
+/* สไตล์หน้าเกี่ยวกับฉัน */
+
 .about-content {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
+  display: flex; /* จัดเรียงแบบ flex */
+  flex-direction: column; /* จัดเรียงแนวตั้ง */
+  gap: 2rem; /* ระยะห่าง */
 }
 
 .about-profile {
-  text-align: center;
+  text-align: center; /* จัดกึ่งกลาง */
 }
 
 .about-photo {
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 4px solid #ffb347;
-  margin-bottom: 1rem;
+  width: 180px; /* กว้าง 180px */
+  height: 180px; /* สูง 180px */
+  border-radius: 50%; /* มุมโค้ง 50% = วงกลม */
+  object-fit: cover; /* ครอบตัดให้พอดี */
+  border: 4px solid #ffb347; /* ขอบสีส้ม */
+  margin-bottom: 1rem; /* ระยะห่างด้านล่าง */
 }
 
 .about-profile h2 {
-  color: #ff6f61;
-  font-size: 2rem;
+  color: #ff6f61; /* สีชมพู */
+  font-size: 2rem; /* ขนาดฟอนต์ใหญ่ */
 }
 
 .about-story h3,
 .about-contact h3 {
-  color: #ff6f61;
-  margin-bottom: 0.5rem;
+  color: #ff6f61; /* สีชมพู */
+  margin-bottom: 0.5rem; /* ระยะห่างด้านล่าง */
 }
 
 .about-story p,
 .about-contact p {
-  font-size: 1.1rem;
-  margin-bottom: 0.8rem;
+  font-size: 1.1rem; /* ขนาดฟอนต์ */
+  margin-bottom: 0.8rem; /* ระยะห่างด้านล่าง */
 }
 
 .about-contact a {
-  color: #ff6f61;
-  text-decoration: none;
+  color: #ff6f61; /* ลิงก์สีชมพู */
+  text-decoration: none; /* ไม่ขีดเส้นใต้ */
 }
 
 .about-contact a:hover {
-  text-decoration: underline;
+  text-decoration: underline; /* ขีดเส้นใต้เมื่อ hover */
 }
 
+/* ==================== CONTACT FORM ==================== */
+/* ฟอร์มติดต่อ */
 
-/* ==================== RESPONSIVE NAV ==================== */
-@media (max-width: 768px) {
-    .nav-menu {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: var(--primary);
-        flex-direction: column;
-        padding: 1rem;
-        gap: 0;
-    }
-
-    .nav-menu.active {
-        display: flex;
-    }
-
-    .mobile-menu-btn {
-        display: block;
-    }
-
-    .hero h1 {
-        font-size: 2.5rem;
-    }
-
-    .hero p {
-        font-size: 1.1rem;
-    }
-
-    .recipes-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .modal-content {
-        margin: 1rem;
-    }
-
-    .modal-image {
-        height: 250px;
-    }
-
-    .about-content {
-        padding: 2rem;
-    }
-}
-
-/* ==================== NO RESULTS ==================== */
-.no-results {
-    text-align: center;
-    padding: 4rem 2rem;
-    color: var(--text-light);
-}
-
-.no-results-icon {
-    font-size: 5rem;
-    margin-bottom: 1rem;
-    opacity: 0.5;
-}
-
-.no-results h3 {
-    font-size: 1.8rem;
-    color: var(--text-medium);
-    margin-bottom: 0.5rem;
-}
-
-/* ==================== SUCCESS MESSAGE ==================== */
-.success-message {
-    position: fixed;
-    top: 100px;
-    right: 2rem;
-    background: var(--green);
-    color: var(--white);
-    padding: 1rem 2rem;
-    border-radius: 15px;
-    box-shadow: 0 8px 25px var(--shadow-lg);
-    animation: slideInRight 0.5s ease;
-    z-index: 3000;
-}
-
-/* ===== CONTACT FORM ===== */
 .contact-section {
-  background: var(--white);
-  padding: 2rem;
-  border-radius: 20px;
-  box-shadow: 0 8px 20px var(--shadow);
-  max-width: 600px;
-  margin: 3rem auto;
+  background: var(--white); /* พื้นสีขาว */
+  padding: 2rem; /* ระยะขอบใน */
+  border-radius: 20px; /* มุมโค้ง */
+  box-shadow: 0 8px 20px var(--shadow); /* เงา */
+  max-width: 600px; /* ความกว้างสูงสุด */
+  margin: 3rem auto; /* จัดกึ่งกลาง */
 }
 
 .contact-section h2 {
-  color: var(--primary);
-  text-align: center;
-  margin-bottom: 1.5rem;
+  color: var(--primary); /* สีน้ำตาล */
+  text-align: center; /* จัดกึ่งกลาง */
+  margin-bottom: 1.5rem; /* ระยะห่างด้านล่าง */
 }
 
 #contactForm .form-group {
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.2rem; /* ระยะห่างด้านล่าง */
 }
 
 #contactForm label {
-  font-weight: bold;
-  display: block;
-  margin-bottom: 0.4rem;
+  font-weight: bold; /* ตัวหนา */
+  display: block; /* แสดงแบบบล็อค */
+  margin-bottom: 0.4rem; /* ระยะห่างด้านล่าง */
 }
 
 #contactForm input, 
 #contactForm textarea {
-  width: 100%;
-  padding: 0.8rem;
-  border-radius: 10px;
-  border: 1px solid var(--brown-light);
+  width: 100%; /* กว้างเต็ม */
+  padding: 0.8rem; /* ระยะขอบใน */
+  border-radius: 10px; /* มุมโค้ง */
+  border: 1px solid var(--brown-light); /* ขอบสีน้ำตาล */
 }
 
 #contactForm button {
-  display: block;
-  width: 100%;
-  margin-top: 1rem;
+  display: block; /* แสดงแบบบล็อค */
+  width: 100%; /* กว้างเต็ม */
+  margin-top: 1rem; /* ระยะห่างด้านบน */
+}
+
+/* ==================== RESPONSIVE NAVIGATION ==================== */
+/* ทำให้เมนูรองรับมือถือ */
+
+@media (max-width: 768px) {
+    .nav-menu {
+        display: none; /* ซ่อนเมนูตอนเริ่มต้น */
+        position: absolute; /* ตำแหน่งสัมบูรณ์ */
+        top: 100%; /* ชิดด้านล่างของ navbar */
+        left: 0; /* ชิดซ้าย */
+        right: 0; /* ชิดขวา */
+        background: var(--primary); /* พื้นสีน้ำตาล */
+        flex-direction: column; /* จัดเรียงแนวตั้ง */
+        padding: 1rem; /* ระยะขอบใน */
+        gap: 0; /* ไม่มีระยะห่าง (ใช้ padding แทน) */
+    }
+
+    .nav-menu.active {
+        display: flex; /* แสดงเมื่อมี class active */
+    }
+
+    .mobile-menu-btn {
+        display: block; /* แสดงปุ่มแฮมเบอร์เกอร์ */
+    }
+
+    .hero h1 {
+        font-size: 2.5rem; /* ลดขนาดหัวข้อ */
+    }
+
+    .hero p {
+        font-size: 1.1rem; /* ลดขนาดคำบรรยาย */
+    }
+
+    .recipes-grid {
+        grid-template-columns: 1fr; /* แสดง 1 คอลัมน์ */
+    }
+
+    .modal-content {
+        margin: 1rem; /* ลดระยะขอบ */
+    }
+
+    .modal-image {
+        height: 250px; /* ลดความสูงรูป */
+    }
+
+    .about-content {
+        padding: 2rem; /* ระยะขอบใน */
+    }
+}
+
+/* ==================== NO RESULTS ==================== */
+/* แสดงเมื่อไม่เจอผลลัพธ์การค้นหา */
+
+.no-results {
+    text-align: center; /* จัดกึ่งกลาง */
+    padding: 4rem 2rem; /* ระยะขอบใน */
+    color: var(--text-light); /* สีตัวอักษรอ่อน */
+}
+
+.no-results-icon {
+    font-size: 5rem; /* ขนาดไอคอนใหญ่ */
+    margin-bottom: 1rem; /* ระยะห่างด้านล่าง */
+    opacity: 0.5; /* โปร่งใส 50% */
+}
+
+.no-results h3 {
+    font-size: 1.8rem; /* ขนาดฟอนต์ */
+    color: var(--text-medium); /* สีตัวอักษรกลาง */
+    margin-bottom: 0.5rem; /* ระยะห่างด้านล่าง */
+}
+
+/* ==================== SUCCESS MESSAGE ==================== */
+/* ข้อความแจ้งเตือนความสำเร็จ */
+
+.success-message {
+    position: fixed; /* ตำแหน่งคงที่ */
+    top: 100px; /* ห่างจากด้านบน 100px */
+    right: 2rem; /* ห่างจากด้านขวา */
+    background: var(--green); /* พื้นสีเขียว */
+    color: var(--white); /* ตัวอักษรสีขาว */
+    padding: 1rem 2rem; /* ระยะขอบใน */
+    border-radius: 15px; /* มุมโค้ง */
+    box-shadow: 0 8px 25px var(--shadow-lg); /* เงาเข้ม */
+    animation: slideInRight 0.5s ease; /* เลื่อนเข้าจากขวา */
+    z-index: 3000; /* อยู่บนสุด */
 }

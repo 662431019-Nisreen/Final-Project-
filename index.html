@@ -1,66 +1,85 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html> <!-- ประกาศว่าเป็น HTML5 -->
+<html lang="en"> <!-- กำหนดภาษาหลักเป็นอังกฤษ -->
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>My Favorite Recipes | Recipe</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8" /> <!-- รองรับภาษาไทยและอักษรพิเศษ -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" /> <!-- ทำให้เว็บ responsive บนมือถือ -->
+  <title>My Favorite Recipes | Recipe</title> <!-- ชื่อเว็บที่แสดงบนแท็บเบราว์เซอร์ -->
+  <link rel="stylesheet" href="style.css" /> <!-- เชื่อมโยงไฟล์ CSS เพื่อตกแต่งหน้าเว็บ -->
 </head>
 <body>
-  <!-- NAVIGATION -->
+  <!-- ======================== NAVIGATION BAR ======================== -->
+  <!-- แถบเมนูด้านบนของเว็บไซต์ -->
   <nav class="navbar">
-    <div class="nav-container">
+    <div class="nav-container"> <!-- กล่องหลักของ navbar -->
+      <!-- โลโก้เว็บไซต์ คลิกแล้วกลับหน้าแรก -->
       <a href="#" class="nav-logo" onclick="navigateTo('home')">🍴 Recipe </a>
+      
+      <!-- ปุ่มเมนูสำหรับมือถือ (แฮมเบอร์เกอร์) -->
       <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+      
+      <!-- รายการเมนู -->
       <ul class="nav-menu" id="navMenu">
-        <li><a href="#" class="nav-link active" onclick="navigateTo('home')">Home</a></li>
-        <li><a href="#" class="nav-link" onclick="navigateTo('recipes')">Recipes</a></li>
-        <li><a href="#" class="nav-link" onclick="navigateTo('add')">Add Recipe</a></li>
-        <li><a href="#" class="nav-link" onclick="navigateTo('about')">About Me</a></li>
+        <li><a href="#" class="nav-link active" onclick="navigateTo('home')">Home</a></li> <!-- หน้าแรก (active = ไฮไลท์) -->
+        <li><a href="#" class="nav-link" onclick="navigateTo('recipes')">Recipes</a></li> <!-- หน้ารายการสูตร -->
+        <li><a href="#" class="nav-link" onclick="navigateTo('add')">Add Recipe</a></li> <!-- หน้าเพิ่มสูตร -->
+        <li><a href="#" class="nav-link" onclick="navigateTo('about')">About Me</a></li> <!-- หน้าเกี่ยวกับฉัน -->
       </ul>
     </div>
   </nav>
 
-  <!-- HOME PAGE -->
+  <!-- ======================== HOME PAGE ======================== -->
+  <!-- หน้าแรก (active = แสดงเป็นหน้าแรก) -->
   <div id="home" class="page-content active">
-<!-- HERO SECTION with IMAGE CAROUSEL -->
-<section class="hero">
-  <div class="carousel">
-    <div class="slides">
-      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836" alt="Food 1">
-      <img src="https://images.unsplash.com/photo-1529042410759-befb1204b468" alt="Food 2">
-      <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2" alt="Food 3">
-      <img src="https://media.istockphoto.com/id/1312283557/th/%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%96%E0%B9%88%E0%B8%B2%E0%B8%A2/%E0%B8%AD%E0%B8%B2%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B9%84%E0%B8%97%E0%B8%A2%E0%B8%84%E0%B8%A5%E0%B8%B2%E0%B8%AA%E0%B8%AA%E0%B8%B4%E0%B8%81.jpg?s=612x612&w=0&k=20&c=QNGNu2l7RHO7deaR3ZPOn2TuHYtnkbskR-V0lsxmPxQ=" alt="Food 4">
-      <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c" alt="Food 5">
-      <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe" alt="Food 6">
+    
+    <!-- ======================== HERO SECTION พร้อม IMAGE CAROUSEL ======================== -->
+    <!-- ส่วนแบนเนอร์ใหญ่ด้านบนพร้อมสไลด์โชว์รูป -->
+    <section class="hero">
+      <div class="carousel"> <!-- กล่องสำหรับสไลด์โชว์ -->
+        <div class="slides"> <!-- กล่องรวมรูปภาพทั้งหมด -->
+          <!-- รูปอาหาร 6 รูป จะเปลี่ยนอัตโนมัติ -->
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836" alt="Food 1">
+          <img src="https://images.unsplash.com/photo-1529042410759-befb1204b468" alt="Food 2">
+          <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2" alt="Food 3">
+          <img src="https://media.istockphoto.com/id/1312283557/th/%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%96%E0%B9%88%E0%B8%B2%E0%B8%A2/%E0%B8%AD%E0%B8%B2%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B9%84%E0%B8%97%E0%B8%A2%E0%B8%84%E0%B8%A5%E0%B8%B2%E0%B8%AA%E0%B8%AA%E0%B8%B4%E0%B8%81.jpg?s=612x612&w=0&k=20&c=QNGNu2l7RHO7deaR3ZPOn2TuHYtnkbskR-V0lsxmPxQ=" alt="Food 4">
+          <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c" alt="Food 5">
+          <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe" alt="Food 6">
+        </div>
+
+        <!-- ข้อความทับบนรูป (จัดกึ่งกลาง) -->
+        <div class="hero-content">
+          <h1>🍳 Welcome to My Favorite Recipes</h1> <!-- หัวข้อใหญ่ -->
+          <p>Discover a variety of delicious recipes with detailed step-by-step instructions.</p> <!-- คำบรรยาย -->
+          
+          <!-- ปุ่ม 2 ปุ่ม -->
+          <div class="hero-buttons">
+            <button class="btn btn-primary" onclick="navigateTo('recipes')">Explore Recipes</button> <!-- ปุ่มสำรวจสูตร -->
+            <button class="btn btn-secondary" onclick="navigateTo('add')">Share Your Recipe</button> <!-- ปุ่มแชร์สูตร -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== VISITOR COUNTER ======================== -->
+    <!-- แสดงจำนวนผู้เข้าชม (เก็บใน localStorage) -->
+    <div class="visitor-counter">
+      <p>👥 Total Visitors: <span id="visitor-count">0</span></p> <!-- ตัวเลขจะถูกเปลี่ยนด้วย JS -->
     </div>
 
-    <div class="hero-content">
-      <h1>🍳 Welcome to My Favorite Recipes</h1>
-      <p>Discover a variety of delicious recipes with detailed step-by-step instructions.</p>
-      <div class="hero-buttons">
-  <button class="btn btn-primary" onclick="navigateTo('recipes')">Explore Recipes</button>
-  <button class="btn btn-secondary" onclick="navigateTo('add')">Share Your Recipe</button>
-</div>
-    </div>
-  </div>
-</section>
-
-<!-- VISITOR COUNTER -->
-<div class="visitor-counter">
-  <p>👥 Total Visitors: <span id="visitor-count">0</span></p>
-</div>
-
-
+    <!-- ======================== FEATURED RECIPES ======================== -->
+    <!-- ส่วนแสดงสูตรเด่น 4 รายการ -->
     <div class="container">
       <div class="featured-section">
-        <h2 class="section-title">⭐ Featured Recipes</h2>
-        <div class="featured-grid" id="featuredRecipes"></div>
+        <h2 class="section-title">⭐ Featured Recipes</h2> <!-- หัวข้อ -->
+        <div class="featured-grid" id="featuredRecipes"></div> <!-- กล่องรอให้ JS ใส่เนื้อหา -->
       </div>
 
+      <!-- ======================== ALL RECIPES PREVIEW ======================== -->
+      <!-- แสดงสูตรทั้งหมด 8 รายการ -->
       <div class="featured-section">
         <h2 class="section-title">🍽️ All Recipes</h2>
-        <div class="recipes-grid" id="homeRecipesGrid"></div>
+        <div class="recipes-grid" id="homeRecipesGrid"></div> <!-- กล่องรอให้ JS ใส่เนื้อหา -->
+        
+        <!-- ปุ่มดูทั้งหมด -->
         <div style="text-align: center; margin-top: 2rem;">
           <button class="btn btn-accent" onclick="navigateTo('recipes')">View All Recipes</button>
         </div>
@@ -68,7 +87,8 @@
     </div>
   </div>
 
-  <!-- RECIPES PAGE -->
+  <!-- ======================== RECIPES PAGE ======================== -->
+  <!-- หน้ารายการสูตรอาหารทั้งหมด (ซ่อนไว้ ไม่มี class active) -->
   <div id="recipes" class="page-content">
     <section class="hero">
       <h1>📖 All Recipes</h1>
@@ -76,12 +96,17 @@
     </section>
 
     <div class="container">
+      <!-- ======================== SEARCH SECTION ======================== -->
+      <!-- ส่วนค้นหาและกรองสูตร -->
       <div class="search-section">
         <h2 class="section-title">🔍 Search</h2>
         <div class="search-box">
+          <!-- ช่องค้นหา (พิมพ์ทันที เรียก filterRecipes()) -->
           <input id="searchInput" type="text" class="search-input" placeholder="Search by name or ingredient..." oninput="filterRecipes()" />
+          
+          <!-- Dropdown เลือกหมวดหมู่ -->
           <select id="categoryFilter" class="filter-select" onchange="filterRecipes()">
-            <option value="">All Categories</option>
+            <option value="">All Categories</option> <!-- ทั้งหมด -->
             <option value="Savory">🍛 Savory / อาหารคาว</option>
             <option value="Dessert">🍰 Dessert / ของหวาน</option>
             <option value="Beverage">🥤 Beverage / เครื่องดื่ม</option>
@@ -89,7 +114,10 @@
         </div>
       </div>
 
+      <!-- กล่องแสดงผลลัพธ์การค้นหา -->
       <div class="recipes-grid" id="recipesGrid"></div>
+      
+      <!-- ข้อความเมื่อไม่เจอผลลัพธ์ (ซ่อนไว้ตอนเริ่มต้น) -->
       <div id="noResults" class="no-results" style="display:none;">
         <div class="no-results-icon">🔎</div>
         <h3>No recipes found</h3>
@@ -98,7 +126,8 @@
     </div>
   </div>
 
-  <!-- ADD RECIPE PAGE -->
+  <!-- ======================== ADD RECIPE PAGE ======================== -->
+  <!-- หน้าฟอร์มเพิ่มสูตรอาหารใหม่ -->
   <div id="add" class="page-content">
     <section class="hero">
       <h1>📝 Add a New Recipe</h1>
@@ -108,13 +137,18 @@
     <div class="container">
       <div class="add-recipe-form">
         <h2 style="color: var(--primary); margin-bottom: 1.5rem; text-align: center;">Recipe Form</h2>
+        
+        <!-- ฟอร์มเพิ่มสูตร (onsubmit ดักจับเมื่อกดส่ง) -->
         <form id="addRecipeForm" onsubmit="submitAddRecipe(event)">
+          
+          <!-- ชื่อสูตร (อังกฤษ/ไทย) -->
           <div class="form-group">
             <label>Recipe Name (English / Thai) *</label>
-            <input type="text" class="form-control" name="name_en" placeholder="e.g. Shrimp Fried Rice" required />
+            <input type="text" class="form-control" name="name_en" placeholder="e.g. Shrimp Fried Rice" required /> <!-- required = บังคับกรอก -->
             <input style="margin-top:8px;" type="text" class="form-control" name="name_th" placeholder="e.g. ข้าวผัดกุ้ง" />
           </div>
 
+          <!-- หมวดหมู่ -->
           <div class="form-group">
             <label>Category *</label>
             <select class="form-control" name="category" required>
@@ -125,34 +159,40 @@
             </select>
           </div>
 
+          <!-- URL รูปภาพ -->
           <div class="form-group">
             <label>Image URL *</label>
-            <input type="url" class="form-control" name="image" required />
+            <input type="url" class="form-control" name="image" required /> <!-- type="url" ตรวจสอบรูปแบบ URL -->
             <div class="form-hint">You can replace placeholder images later with your real images</div>
           </div>
 
+          <!-- คำอธิบายสั้น ๆ -->
           <div class="form-group">
             <label>Short Description *</label>
-            <textarea class="form-control" name="description" rows="3" required></textarea>
+            <textarea class="form-control" name="description" rows="3" required></textarea> <!-- textarea = กรอกหลายบรรทัด -->
           </div>
 
+          <!-- ส่วนผสม -->
           <div class="form-group">
             <label>Ingredients *</label>
             <textarea class="form-control" name="ingredients" rows="6" required></textarea>
-            <div class="form-hint">Put each ingredient on a new line</div>
+            <div class="form-hint">Put each ingredient on a new line</div> <!-- แต่ละส่วนผสมขึ้นบรรทัดใหม่ -->
           </div>
 
+          <!-- วิธีทำ -->
           <div class="form-group">
             <label>Instructions *</label>
             <textarea class="form-control" name="steps" rows="8" required></textarea>
-            <div class="form-hint">Put each step on a new line</div>
+            <div class="form-hint">Put each step on a new line</div> <!-- แต่ละขั้นตอนขึ้นบรรทัดใหม่ -->
           </div>
 
+          <!-- เวลาในการทำ -->
           <div class="form-group">
             <label>Preparation Time (minutes) *</label>
-            <input type="number" class="form-control" name="time" required min="1" />
+            <input type="number" class="form-control" name="time" required min="1" /> <!-- type="number" = กรอกได้เฉพาะตัวเลข -->
           </div>
 
+          <!-- ระดับความยาก -->
           <div class="form-group">
             <label>Difficulty *</label>
             <select class="form-control" name="difficulty" required>
@@ -163,81 +203,97 @@
             </select>
           </div>
 
+          <!-- ปุ่มส่งฟอร์ม -->
           <button class="btn btn-accent" type="submit">Add Recipe</button>
         </form>
       </div>
     </div>
   </div>
 
-  <!-- DETAIL PAGE (NEW PAGE VIEW within SPA) -->
+  <!-- ======================== DETAIL PAGE ======================== -->
+  <!-- หน้ารายละเอียดสูตร (Single Page Application) -->
   <div id="detail" class="page-content">
     <div class="container">
+      <!-- ปุ่มย้อนกลับ -->
       <button class="btn" onclick="navigateBack()" style="margin-bottom:1rem;">← Back</button>
 
+      <!-- กล่องรอให้ JS ใส่รายละเอียดสูตร -->
       <div id="detailCard" class="featured-section">
-        <!-- dynamic content -->
+        <!-- dynamic content จะถูกใส่ด้วย JavaScript -->
       </div>
     </div>
   </div>
 
-  <!-- ABOUT PAGE -->
-<div id="about" class="page-content">
-  <section class="hero">
-    <h1>👩‍🍳 About Me</h1>
-    <p>Get to know me and my journey of sharing delicious recipes with everyone!</p>
-  </section>
+  <!-- ======================== ABOUT PAGE ======================== -->
+  <!-- หน้าเกี่ยวกับผู้สร้างเว็บ -->
+  <div id="about" class="page-content">
+    <section class="hero">
+      <h1>👩‍🍳 About Me</h1>
+      <p>Get to know me and my journey of sharing delicious recipes with everyone!</p>
+    </section>
 
-  <div class="container">
-    <div class="about-content">
-      <!-- Profile Section -->
-      <div class="about-profile">
-        <img src="https://i.postimg.cc/vBs21vqb/2ece52f4-72fb-492a-8b40-7f3e18042da2.jpg" alt="Nisreen" class="about-photo" />
-        <h2>Hello! I'm Nisreen</h2>
-</div>
+    <div class="container">
+      <div class="about-content">
+        
+        <!-- ======================== PROFILE SECTION ======================== -->
+        <!-- ส่วนโปรไฟล์และรูปภาพ -->
+        <div class="about-profile">
+          <img src="https://i.postimg.cc/vBs21vqb/2ece52f4-72fb-492a-8b40-7f3e18042da2.jpg" alt="Nisreen" class="about-photo" /> <!-- รูปโปรไฟล์ -->
+          <h2>Hello! I'm Nisreen</h2>
+        </div>
 
-      <!-- Story Section -->
-      <div class="about-story">
-        <h3>My Story</h3>
-        <p>I have always been passionate about cooking and experimenting with new recipes. This website is my way of <strong>sharing my favorite recipes</strong> so that everyone can enjoy cooking at home, whether you're a beginner or an experienced cook.</p>
-        <p>The idea started from cooking for my family and myself, but I wanted to spread this joy to <strong>everyone who loves food</strong>.</p>
-        <p>My goal is to make cooking fun, easy, and delicious for everyone!</p>
+        <!-- ======================== STORY SECTION ======================== -->
+        <!-- เล่าเรื่องราวของผู้สร้าง -->
+        <div class="about-story">
+          <h3>My Story</h3>
+          <p>I have always been passionate about cooking and experimenting with new recipes. This website is my way of <strong>sharing my favorite recipes</strong> so that everyone can enjoy cooking at home, whether you're a beginner or an experienced cook.</p>
+          <p>The idea started from cooking for my family and myself, but I wanted to spread this joy to <strong>everyone who loves food</strong>.</p>
+          <p>My goal is to make cooking fun, easy, and delicious for everyone!</p>
+        </div>
+
+        <!-- ======================== CONTACT SECTION ======================== -->
+        <!-- ข้อมูลติดต่อ -->
+        <div class="about-contact">
+          <h3>Contact Me</h3>
+          <p>Email: <a href="mailto:nasmeekaree@gmail.com">nasmeekaree@gmail.com</a></p> <!-- ลิงก์อีเมล -->
+          <p>Instagram: <a href="https://www.instagram.com/itsn1sriin_?igsh=bmdiYWNlaW5qaWo4" target="_blank">@itsn1sriin_</a></p> <!-- target="_blank" เปิดแท็บใหม่ -->
+          <p>Facebook: <a href="https://m.facebook.com/nasmee.karee/" target="_blank">Nasmee Karee</a></p>
+        </div>
+
+        <!-- ======================== CONTACT FORM ======================== -->
+        <!-- ฟอร์มติดต่อ -->
+        <section class="contact-section">
+          <h2>Contact Me</h2>
+          <form id="contactForm">
+            
+            <!-- ชื่อ -->
+            <div class="form-group">
+              <label for="name">Name:</label>
+              <input type="text" id="name" name="name" class="form-control" required>
+            </div>
+
+            <!-- อีเมล -->
+            <div class="form-group">
+              <label for="email">Gmail:</label>
+              <input type="email" id="email" name="email" class="form-control" required> <!-- type="email" ตรวจสอบรูปแบบอีเมล -->
+            </div>
+
+            <!-- ข้อความ -->
+            <div class="form-group">
+              <label for="message">Message:</label>
+              <textarea id="message" name="message" class="form-control" required></textarea>
+            </div>
+
+            <!-- ปุ่มส่ง -->
+            <button type="submit" class="btn btn-accent">Send Message</button>
+          </form>
+        </section>
+
       </div>
-
-      <!-- Contact Section -->
-      <div class="about-contact">
-         <h3>Contact Me</h3>
-         <p>Email: <a href="mailto:nasmeekaree@gmail.com">nasmeekaree@gmail.com</a></p>
-         <p>Instagram: <a href="https://www.instagram.com/itsn1sriin_?igsh=bmdiYWNlaW5qaWo4" target="_blank">@itsn1sriin_</a></p>
-         <p>Facebook: <a href="https://m.facebook.com/nasmee.karee/" target="_blank">Nasmee Karee</a></p>
-     </div>
-
-     <!-- CONTACT FORM -->
-<section class="contact-section">
-  <h2>Contact Me</h2>
-  <form id="contactForm">
-    <div class="form-group">
-      <label for="name">Name:</label>
-      <input type="text" id="name" name="name" class="form-control" required>
-    </div>
-
-    <div class="form-group">
-      <label for="email">Gmail:</label>
-      <input type="email" id="email" name="email" class="form-control" required>
-    </div>
-
-    <div class="form-group">
-      <label for="message">Message:</label>
-      <textarea id="message" name="message" class="form-control" required></textarea>
-    </div>
-
-    <button type="submit" class="btn btn-accent">Send Message</button>
-  </form>
-</section>
-
     </div>
   </div>
-</div>
 
+  <!-- เชื่อมโยงไฟล์ JavaScript (ต้องอยู่ก่อนปิด </body>) -->
   <script src="script.js"></script>
 </body>
 </html>
